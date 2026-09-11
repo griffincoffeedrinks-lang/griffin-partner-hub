@@ -666,15 +666,7 @@ export default function PartnerPage() {
             </span>
           </div>
 
-          <a
-            href="/"
-            className="flex flex-col items-center gap-1 px-2 py-3 text-white/45 transition hover:text-white"
-          >
-            <span className="text-lg">♧</span>
-            <span className="text-[9px] font-semibold">
-              Partners
-            </span>
-          </a>
+    
 
           <a
             href="/resources"
