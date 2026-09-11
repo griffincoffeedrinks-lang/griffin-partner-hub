@@ -12,23 +12,28 @@ export async function GET(
 ) {
   const { code } = await params;
 
-  const referralCode = code.toUpperCase();
+  const referralCode = code.trim().toUpperCase();
 
+  /*
+   * Find the partner associated with the referral code.
+   */
   const partner = getPartnerByReferralCode(referralCode);
 
   /*
-   * If the referral code doesn't exist,
-   * send the visitor directly to the
-   * customer experience.
+   * If the code is not recognized, still send
+   * the visitor to the Griffin Coffee experience.
+   *
+   * We do NOT expose an error page to the consumer.
    */
   if (!partner) {
     return NextResponse.redirect(
-      new URL("/experience", request.url)
+      new URL("/experience", request.url),
+      307
     );
   }
 
   /*
-   * Determine how the partner link was used.
+   * Determine how the tracked link was used.
    *
    * /r/GC2501
    *             = click
@@ -38,38 +43,60 @@ export async function GET(
    *
    * /r/GC2501?source=share
    *             = share
+   *
+   * Anything else defaults to click.
    */
-  const source =
-    request.nextUrl.searchParams.get("source");
+  const source = request.nextUrl.searchParams
+    .get("source")
+    ?.toLowerCase();
 
-  let eventType: "click" | "scan" | "share" =
-    "click";
+  let eventType: "click" | "scan" | "share" = "click";
 
   if (source === "scan") {
     eventType = "scan";
-  }
-
-  if (source === "share") {
+  } else if (source === "share") {
     eventType = "share";
   }
 
-  await recordPartnerEvent({
-    partnerId: partner.id,
-    referralCode: partner.referralCode,
-    type: eventType,
-  });
+  /*
+   * Record the partner event.
+   *
+   * IMPORTANT:
+   * Tracking must NEVER prevent the consumer
+   * from reaching the Griffin Coffee experience.
+   */
+  try {
+    await recordPartnerEvent({
+      partnerId: partner.id,
+      referralCode: partner.referralCode,
+      type: eventType,
+    });
+
+    console.log(
+      `GRIFFIN TRACKING: ${eventType} | ${partner.referralCode}`
+    );
+  } catch (error) {
+    /*
+     * Log the tracking failure for debugging,
+     * but DO NOT stop the customer journey.
+     */
+    console.error(
+      "GRIFFIN TRACKING ERROR:",
+      error
+    );
+  }
 
   /*
-   * IMPORTANT:
+   * FINAL DESTINATION
    *
-   * Nothing gets appended to the final
-   * CoffeeStore URL.
+   * The consumer ALWAYS lands here:
    *
-   * We record the event HERE first,
-   * then send the customer to our
-   * customer experience page.
+   * /experience
+   *
+   * No referral code is passed to Griffin Coffee.
    */
   return NextResponse.redirect(
-    new URL("/experience", request.url)
+    new URL("/experience", request.url),
+    307
   );
 }

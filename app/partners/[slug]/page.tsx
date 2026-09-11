@@ -1,486 +1,760 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { getPartnerBySlug } from "@/data/partners";
+import { QRCodeSVG } from "qrcode.react";
 
-const PARTNER_NAME = "Don Drew";
-const REFERRAL_CODE = "GC2501";
-const REFERRAL_LINK = `https://griffincoffeedrinks.com/r/${REFERRAL_CODE}`;
+export default function PartnerPage() {
+  const params = useParams<{ slug: string }>();
+  const router = useRouter();
 
-function Icon({
-  type,
-  size = 28,
-}: {
-  type: "click" | "qr" | "level" | "link" | "share" | "home" | "coffee";
-  size?: number;
-}) {
-  const common = {
-    width: size,
-    height: size,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.8,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
+  const partner = getPartnerBySlug(params.slug);
 
-  if (type === "click") {
-    return (
-      <svg {...common}>
-        <path d="M5 3l14 10-7 .8 3.5 6.2-2.5 1.4-3.5-6.2L5 20V3z" />
-      </svg>
-    );
-  }
-
-  if (type === "qr") {
-    return (
-      <svg {...common}>
-        <rect x="3" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="3" width="7" height="7" rx="1" />
-        <rect x="3" y="14" width="7" height="7" rx="1" />
-        <path d="M14 14h3v3h-3zM18 18h3v3h-3zM17 14h1M14 18h1M21 14v1" />
-      </svg>
-    );
-  }
-
-  if (type === "level") {
-    return (
-      <svg {...common}>
-        <path d="M4 19V9" />
-        <path d="M10 19V5" />
-        <path d="M16 19v-7" />
-        <path d="M22 19V3" />
-        <path d="M4 7l6-2 6 4 6-6" />
-      </svg>
-    );
-  }
-
-  if (type === "link") {
-    return (
-      <svg {...common}>
-        <path d="M10 13a5 5 0 007.1.1l2-2a5 5 0 00-7.1-7.1l-1.1 1.1" />
-        <path d="M14 11a5 5 0 00-7.1-.1l-2 2A5 5 0 0012 20l1.1-1.1" />
-      </svg>
-    );
-  }
-
-  if (type === "share") {
-    return (
-      <svg {...common}>
-        <circle cx="18" cy="5" r="2.5" />
-        <circle cx="6" cy="12" r="2.5" />
-        <circle cx="18" cy="19" r="2.5" />
-        <path d="M8.2 10.8l7.5-4.4" />
-        <path d="M8.2 13.2l7.5 4.4" />
-      </svg>
-    );
-  }
-
-  if (type === "home") {
-    return (
-      <svg {...common}>
-        <path d="M3 10.5L12 3l9 7.5" />
-        <path d="M5 9.5V21h14V9.5" />
-        <path d="M9 21v-6h6v6" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg {...common}>
-      <path d="M4 10h16" />
-      <path d="M5 10c0 6 2.5 9 7 9s7-3 7-9" />
-      <path d="M7 10c0-3 2-5 5-5s5 2 5 5" />
-      <path d="M8 4c-.5-1.2-1.4-2-2.5-2" />
-      <path d="M16 4c.5-1.2 1.4-2 2.5-2" />
-      <path d="M12 19v3" />
-      <path d="M8 22h8" />
-    </svg>
-  );
-}
-
-export default function HomePage() {
   const [copied, setCopied] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [showQR, setShowQR] = useState(false);
+  const qrRef = useRef<HTMLDivElement>(null);
+
+  const [stats, setStats] = useState({
+    clicks: 0,
+    scans: 0,
+    shares: 0,
+  });
+
+  useEffect(() => {
+    if (!partner) return;
+
+    fetch(`/api/partners/${partner.slug}/stats`)
+      .then((response) => response.json())
+      .then((data) => {
+        setStats({
+          clicks: Number(data.clicks ?? 0),
+          scans: Number(data.scans ?? 0),
+          shares: Number(data.shares ?? 0),
+        });
+      })
+      .catch((error) => {
+        console.error("GRIFFIN PARTNER STATS ERROR:", error);
+      });
+  }, [partner]);
+
+  if (!partner) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#080808] px-6 text-white">
+        <div className="text-center">
+          <p className="text-sm text-white/50">Partner not found.</p>
+
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            className="mt-5 rounded-full bg-[#f28c28] px-6 py-3 text-sm font-bold text-black"
+          >
+            Back to Partner Hub
+          </button>
+        </div>
+      </main>
+    );
+  }
+
+  const partnerName = partner.name;
+  const referralCode = partner.referralCode;
+  const referralPath = `/r/${referralCode}`;
+
+  const productionBaseUrl =
+    "https://griffin-partner-hub.vercel.app";
+
+  const trackedLink = `${productionBaseUrl}${referralPath}`;
+  const scanLink = `${productionBaseUrl}${referralPath}?source=scan`;
+  const shareLink = `${productionBaseUrl}${referralPath}?source=share`;
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(REFERRAL_LINK);
+      await navigator.clipboard.writeText(trackedLink);
+
       setCopied(true);
 
-      setTimeout(() => {
+      window.setTimeout(() => {
         setCopied(false);
       }, 2000);
-    } catch {
-      // Clipboard may be unavailable in some browsers.
+    } catch (error) {
+      console.error("Unable to copy referral link.", error);
     }
   }
 
   async function shareGriffin() {
-    const shareData = {
-      title: "Griffin Coffee",
-      text: "Check out Griffin Coffee.",
-      url: REFERRAL_LINK,
-    };
+    setSharing(true);
 
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-      } catch {
-        // User cancelled share.
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "Griffin Coffee",
+          text: `${partnerName} shared Griffin Coffee with you. Come experience it.`,
+          url: shareLink,
+        });
+      } else {
+        await copyLink();
       }
-    } else {
-      await copyLink();
+    } catch {
+      // User cancelled sharing.
+    } finally {
+      setSharing(false);
     }
   }
 
+  function downloadQR() {
+    const svg = qrRef.current?.querySelector("svg");
+
+    if (!svg) return;
+
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(svg);
+
+    const blob = new Blob([svgString], {
+      type: "image/svg+xml;charset=utf-8",
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${referralCode}-griffin-qr.svg`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+  }
+
   return (
-    <main className="min-h-screen bg-[#0b0b0b] text-white">
-      {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b0b0b]/95 backdrop-blur">
-        <div className="mx-auto flex h-[88px] max-w-[1180px] items-center justify-between px-6 md:px-10">
-          <div className="flex items-center gap-4">
-            {/* Griffin mark */}
-            <div className="relative flex h-14 w-14 items-center justify-center">
-              <div className="absolute inset-0 rounded-full bg-[#f7931e]/5" />
+    <main className="min-h-screen bg-[#080808] pb-24 text-white">
 
-              <div className="text-[#f7931e]">
-                <svg
-                  width="52"
-                  height="52"
-                  viewBox="0 0 52 52"
-                  fill="none"
-                >
-                  <path
-                    d="M26 7c-5 8-14 9-19 15 5 0 9 2 12 5-5 1-9 4-11 8 7-1 12 1 18 7 6-6 11-8 18-7-2-4-6-7-11-8 3-3 7-5 12-5-5-6-14-7-19-15z"
-                    fill="currentColor"
-                    opacity=".95"
-                  />
-                  <path
-                    d="M26 15c-3 5-5 9-5 15 0 7 2 11 5 15 3-4 5-8 5-15 0-6-2-10-5-15z"
-                    fill="#111"
-                  />
-                  <path
-                    d="M19 25c2-3 4-4 7-4s5 1 7 4"
-                    stroke="#f7931e"
-                    strokeWidth="2"
-                  />
-                </svg>
-              </div>
-            </div>
+      {/* =========================================================
+          HEADER
+      ========================================================== */}
 
-            <div>
-              <div className="text-[11px] font-medium tracking-[0.35em] text-[#f7931e]">
-                PARTNER
-              </div>
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#080808]/95 backdrop-blur-xl">
 
-              <div className="text-[22px] font-semibold tracking-tight">
-                GRIFFIN HUB
-              </div>
-            </div>
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            className="flex items-center"
+            aria-label="Return to Griffin Partner Hub"
+          >
+            <img
+              src="/griffin-logo.png"
+              alt="Griffin Coffee"
+              className="h-10 w-auto object-contain sm:h-12"
+            />
+          </button>
+
+          <div className="text-right">
+            <p className="text-[8px] font-semibold uppercase tracking-[0.3em] text-[#f28c28]">
+              Partner Code
+            </p>
+
+            <p className="mt-1 text-sm font-bold tracking-[0.22em] text-white">
+              {referralCode}
+            </p>
           </div>
 
-          <div className="rounded-full border border-white/15 px-5 py-3 text-sm font-medium tracking-[0.25em] text-[#f7931e]">
-            {REFERRAL_CODE}
-          </div>
         </div>
+
       </header>
 
-      {/* MAIN CONTENT */}
-      <div className="mx-auto max-w-[1180px] px-6 pb-32 pt-12 md:px-10 md:pt-16">
-        {/* HERO */}
-        <section className="relative overflow-hidden pb-10">
-          {/* Subtle Griffin background mark */}
-          <div className="pointer-events-none absolute -right-16 -top-12 hidden opacity-[0.08] md:block">
-            <svg width="430" height="430" viewBox="0 0 430 430">
-              <path
-                d="M215 35c-42 68-118 79-166 132 42 1 78 17 106 45-47 7-82 30-103 67 66-9 113 7 163 64 50-57 97-73 163-64-21-37-56-60-103-67 28-28 64-44 106-45-48-53-124-64-166-132z"
-                fill="currentColor"
-              />
-            </svg>
-          </div>
 
-          <div className="relative max-w-3xl">
-            <p className="mb-2 text-lg font-medium text-[#f7931e]">
-              Good morning,
-            </p>
+      {/* =========================================================
+          PARTNER HERO
+      ========================================================== */}
 
-            <h1 className="text-5xl font-bold tracking-tight md:text-7xl">
-              {PARTNER_NAME}
-            </h1>
+      <section className="relative overflow-hidden border-b border-white/10">
 
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-white/55 md:text-2xl">
-              Share Griffin Coffee.
-              <br />
-              Track your impact.
-            </p>
-          </div>
-        </section>
+        <div className="absolute inset-0">
 
-        {/* STATS */}
-        <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <StatCard
-            icon="click"
-            value="0"
-            label="CLICKS"
+          <img
+            src="/web-hero.png"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover opacity-[0.13]"
           />
 
-          <StatCard
-            icon="qr"
-            value="0"
-            label="SCANS"
-          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/95 via-[#080808]/90 to-[#080808]" />
 
-          <StatCard
-            icon="level"
-            value="Growth Builder"
-            label="LEVEL"
-            largeValue
-          />
-        </section>
+        </div>
 
-        {/* QUICK ACTIONS */}
-        <section className="mt-12">
-          <SectionTitle>QUICK ACTIONS</SectionTitle>
+        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-16">
 
-          {/* COPY LINK */}
-          <button
-            onClick={copyLink}
-            className="group flex w-full items-center gap-5 rounded-3xl border border-white/10 bg-[#151515] p-5 text-left transition hover:border-[#f7931e]/50 hover:bg-[#181818] md:p-7"
-          >
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/[0.06] text-[#f7931e]">
-              <Icon type="link" size={32} />
-            </div>
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
 
-            <div className="min-w-0 flex-1">
-              <h2 className="text-xl font-semibold md:text-2xl">
-                Copy My Griffin Link
-              </h2>
+            {/* Partner information */}
 
-              <p className="mt-1 text-base text-white/50 md:text-lg">
-                Share your personal link anywhere.
-              </p>
-            </div>
+            <div>
 
-            <div className="hidden rounded-full border border-[#f7931e] px-7 py-3 text-sm font-semibold tracking-[0.18em] text-[#f7931e] transition group-hover:bg-[#f7931e] group-hover:text-black md:block">
-              {copied ? "COPIED!" : "COPY LINK"}
-            </div>
+              <div className="flex items-center gap-4">
 
-            <div className="md:hidden">
-              <span className="text-[#f7931e]">
-                {copied ? "✓" : "→"}
-              </span>
-            </div>
-          </button>
+                <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-[#f28c28]/70 bg-[#111111] shadow-xl sm:h-24 sm:w-24">
 
-          {/* TWO ACTIONS */}
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <ActionCard
-              icon="qr"
-              title="My QR Code"
-              description={
-                <>
-                  Let someone scan
-                  <br />
-                  to visit your link.
-                </>
-              }
-              href={`/qr/${REFERRAL_CODE}`}
-            />
+                  <img
+                    src={partner.image}
+                    alt={partnerName}
+                    className="h-full w-full object-cover"
+                  />
 
-            <button
-              onClick={shareGriffin}
-              className="group flex min-h-[155px] items-center gap-5 rounded-3xl border border-white/10 bg-[#151515] p-6 text-left transition hover:border-[#f7931e]/50 hover:bg-[#181818]"
-            >
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/[0.06] text-[#f7931e]">
-                <Icon type="share" size={32} />
+                </div>
+
+                <div>
+
+                  <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f28c28]">
+                    Griffin Partner
+                  </p>
+
+                  <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-5xl">
+                    {partnerName}
+                  </h1>
+
+                  <p className="mt-1 text-sm text-white/45">
+                    Growth Partner
+                  </p>
+
+                </div>
+
               </div>
 
-              <div className="flex-1">
-                <h2 className="text-xl font-semibold md:text-2xl">
-                  Share Griffin
+
+              <p className="mt-8 max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+                Share something worth discovering.
+              </p>
+
+              <p className="mt-5 max-w-xl text-sm leading-6 text-white/45 sm:text-base">
+                Share the Griffin Coffee experience with the people
+                around you — one conversation, one recommendation,
+                and one shared experience at a time.
+              </p>
+
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+                <a
+                  href={referralPath}
+                  className="inline-flex items-center justify-center rounded-full bg-[#f28c28] px-7 py-3.5 text-sm font-bold text-black transition hover:bg-[#ff9d3f]"
+                >
+                  Discover Griffin Coffee
+                  <span className="ml-2">→</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={shareGriffin}
+                  disabled={sharing}
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/[0.08] disabled:opacity-50"
+                >
+                  {sharing ? "Sharing..." : "Share Griffin"}
+                </button>
+
+              </div>
+
+            </div>
+
+
+            {/* QR */}
+
+            <div className="flex justify-center lg:justify-end">
+
+              <div
+                ref={qrRef}
+                className="w-full max-w-[310px] rounded-[1.75rem] border border-white/10 bg-[#111111]/90 p-6 shadow-2xl backdrop-blur-xl"
+              >
+
+                <div className="text-center">
+
+                  <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f28c28]">
+                    Your QR Code
+                  </p>
+
+                  <h2 className="mt-2 text-xl font-semibold">
+                    Share Griffin
+                  </h2>
+
+                  <p className="mx-auto mt-2 max-w-xs text-xs leading-5 text-white/40">
+                    Scan to discover Griffin Coffee through{" "}
+                    {partnerName}'s partner link.
+                  </p>
+
+                </div>
+
+                <div className="mx-auto mt-5 flex w-fit rounded-xl bg-white p-3">
+
+                  <QRCodeSVG
+                    value={scanLink}
+                    size={190}
+                    bgColor="#ffffff"
+                    fgColor="#111111"
+                    level="H"
+                    includeMargin={false}
+                  />
+
+                </div>
+
+                <div className="mt-4 text-center">
+
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/30">
+                    Referral Code
+                  </p>
+
+                  <p className="mt-1 text-base font-bold tracking-[0.25em] text-[#f28c28]">
+                    {referralCode}
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================================================
+          SHARE TOOLS
+      ========================================================== */}
+
+      <section className="border-b border-white/10 bg-[#111111]">
+
+        <div className="mx-auto max-w-6xl px-5 py-7 sm:px-8">
+
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+
+            <div className="min-w-0">
+
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f28c28]">
+                Your Griffin Link
+              </p>
+
+              <p className="mt-2 break-all text-xs text-white/35 sm:text-sm">
+                {trackedLink}
+              </p>
+
+            </div>
+
+
+            <div className="grid grid-cols-2 gap-2 sm:flex">
+
+              <button
+                type="button"
+                onClick={copyLink}
+                className="rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-xs font-semibold transition hover:bg-white/[0.08] sm:text-sm"
+              >
+                {copied ? "Copied ✓" : "Copy Link"}
+              </button>
+
+              <button
+                type="button"
+                onClick={shareGriffin}
+                disabled={sharing}
+                className="rounded-full bg-[#f28c28] px-5 py-3 text-xs font-bold text-black transition hover:bg-[#ff9d3f] disabled:opacity-50 sm:text-sm"
+              >
+                {sharing ? "Sharing..." : "Share"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowQR(true)}
+                className="rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-xs font-semibold transition hover:bg-white/[0.08] sm:text-sm"
+              >
+                My QR Code
+              </button>
+
+              <button
+                type="button"
+                onClick={downloadQR}
+                className="rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-xs font-semibold transition hover:bg-white/[0.08] sm:text-sm"
+              >
+                Download
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================================================
+          YOUR IMPACT
+      ========================================================== */}
+
+      <section className="bg-[#080808] px-5 py-14 sm:px-8 sm:py-20">
+
+        <div className="mx-auto max-w-6xl">
+
+          <div className="mb-8">
+
+            <div className="flex items-end justify-between gap-4">
+
+              <div>
+
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f28c28]">
+                  Your Impact
+                </p>
+
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+                  Share. Discover. Connect.
                 </h2>
 
-                <p className="mt-1 text-base leading-relaxed text-white/50 md:text-lg">
-                  Share via text,
-                  <br />
-                  email, or social.
-                </p>
               </div>
 
-              <span className="text-2xl text-white/40 transition group-hover:translate-x-1 group-hover:text-[#f7931e]">
-                →
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="hidden text-sm font-semibold text-[#f28c28] sm:block"
+              >
+                Back to Top ↑
+              </button>
+
+            </div>
+
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/35">
+              Your Griffin activity is tracked through your partner link.
+            </p>
+
           </div>
-        </section>
 
-        {/* RECENT ACTIVITY */}
-        <section className="mt-12">
-          <div className="rounded-3xl border border-white/10 bg-[#151515] p-7 md:p-8">
-            <SectionTitle>RECENT ACTIVITY</SectionTitle>
 
-            <div className="flex min-h-[230px] flex-col items-center justify-center text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/[0.06] text-[#f7931e]">
-                <Icon type="level" size={30} />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+
+            {/* Clicks */}
+
+            <div className="rounded-[1.5rem] border border-white/10 bg-[#111111] p-5 sm:p-7">
+
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.06]">
+
+                <span className="text-xl text-[#f28c28]">↗</span>
+
               </div>
 
-              <h2 className="mt-6 text-2xl font-semibold">
-                No activity yet
+              <p className="mt-6 text-3xl font-semibold sm:text-4xl">
+                {stats.clicks}
+              </p>
+
+              <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.3em] text-white/35">
+                Clicks
+              </p>
+
+              <p className="mt-3 text-xs leading-5 text-white/30">
+                People who opened your Griffin link.
+              </p>
+
+            </div>
+
+
+            {/* Scans */}
+
+            <div className="rounded-[1.5rem] border border-white/10 bg-[#111111] p-5 sm:p-7">
+
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.06]">
+
+                <span className="text-lg text-[#f28c28]">⌗</span>
+
+              </div>
+
+              <p className="mt-6 text-3xl font-semibold sm:text-4xl">
+                {stats.scans}
+              </p>
+
+              <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.3em] text-white/35">
+                Scans
+              </p>
+
+              <p className="mt-3 text-xs leading-5 text-white/30">
+                People who discovered Griffin through your QR code.
+              </p>
+
+            </div>
+
+
+            {/* Shares */}
+
+            <div className="rounded-[1.5rem] border border-white/10 bg-[#111111] p-5 sm:p-7">
+
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.06]">
+
+                <span className="text-lg text-[#f28c28]">⌯</span>
+
+              </div>
+
+              <p className="mt-6 text-3xl font-semibold sm:text-4xl">
+                {stats.shares}
+              </p>
+
+              <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.3em] text-white/35">
+                Shares
+              </p>
+
+              <p className="mt-3 text-xs leading-5 text-white/30">
+                Griffin links shared through your partner experience.
+              </p>
+
+            </div>
+
+
+            {/* Experiences */}
+
+            <div className="rounded-[1.5rem] border border-white/10 bg-[#111111] p-5 sm:p-7">
+
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.06]">
+
+                <span className="text-lg text-[#f28c28]">✦</span>
+
+              </div>
+
+              <p className="mt-6 text-3xl font-semibold sm:text-4xl">
+                —
+              </p>
+
+              <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.3em] text-white/35">
+                New Experiences
+              </p>
+
+              <p className="mt-3 text-xs leading-5 text-white/30">
+                Experience tracking is coming next.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================================================
+          ABOUT GRIFFIN
+      ========================================================== */}
+
+      <section className="relative overflow-hidden border-t border-white/10">
+
+        <div className="absolute inset-0">
+
+          <img
+            src="/brand-moment.webp"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover opacity-[0.18]"
+          />
+
+          <div className="absolute inset-0 bg-[#111111]/90" />
+
+        </div>
+
+        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+
+            <div className="max-w-2xl">
+
+              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#f28c28]">
+                About Griffin Coffee
+              </p>
+
+              <h2 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+                Coffee worth
+                <br />
+                gathering for.
               </h2>
 
-              <p className="mt-2 text-lg text-white/45">
-                Your clicks and scans will show up here.
+              <p className="mt-5 text-sm leading-6 text-white/45 sm:text-base">
+                Griffin Coffee was created around a simple idea:
+                coffee is more than what is in the cup. It is the
+                conversations, connections, and moments we create
+                around it. From thoughtfully crafted roasts to the
+                experiences they inspire, Griffin Coffee exists to
+                bring people together — one cup, one conversation,
+                and one moment at a time.
               </p>
+
+              <a
+                href="/resources"
+                className="mt-7 inline-flex items-center rounded-full bg-[#f28c28] px-7 py-3.5 text-sm font-bold text-black transition hover:bg-[#ff9d3f]"
+              >
+                Explore Partner Resources
+                <span className="ml-2">→</span>
+              </a>
+
             </div>
+
           </div>
-        </section>
-      </div>
 
-      {/* BOTTOM NAV */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#0b0b0b]/95 backdrop-blur">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-4">
-          <NavItem
-            icon="home"
-            label="Home"
-            active
-            href="/"
-          />
-
-          <NavItem
-            icon="coffee"
-            label="Coffee"
-            href="/coffee"
-          />
-
-          <NavItem
-            icon="qr"
-            label="My QR"
-            href={`/qr/${REFERRAL_CODE}`}
-          />
-
-          <button
-            onClick={shareGriffin}
-            className="flex h-[78px] flex-col items-center justify-center gap-1 text-white/45 transition hover:text-[#f7931e]"
-          >
-            <Icon type="share" size={23} />
-            <span className="text-xs font-medium">Share</span>
-          </button>
         </div>
-      </nav>
-    </main>
-  );
-}
 
-/* ---------------- COMPONENTS ---------------- */
+      </section>
 
-function StatCard({
-  icon,
-  value,
-  label,
-  largeValue = false,
-}: {
-  icon: "click" | "qr" | "level";
-  value: string;
-  label: string;
-  largeValue?: boolean;
-}) {
-  return (
-    <div className="flex min-h-[210px] flex-col items-center justify-center rounded-3xl border border-white/10 bg-[#151515] p-6 text-center">
-      <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.06] text-[#f7931e]">
-        <Icon type={icon} size={28} />
-      </div>
 
-      <div
-        className={
-          largeValue
-            ? "text-2xl font-semibold tracking-tight md:text-3xl"
-            : "text-5xl font-semibold tracking-tight"
-        }
-      >
-        {value}
-      </div>
+      {/* =========================================================
+          FINAL CTA
+      ========================================================== */}
 
-      <div className="mt-3 text-xs font-medium tracking-[0.3em] text-white/45">
-        {label}
-      </div>
-    </div>
-  );
-}
+      <section className="border-t border-white/10 bg-[#111111] px-5 py-14 text-center sm:px-8 sm:py-20">
 
-function ActionCard({
-  icon,
-  title,
-  description,
-  href,
-}: {
-  icon: "qr" | "link" | "share";
-  title: string;
-  description: React.ReactNode;
-  href: string;
-}) {
-  return (
-    <a
-      href={href}
-      className="group flex min-h-[155px] items-center gap-5 rounded-3xl border border-white/10 bg-[#151515] p-6 transition hover:border-[#f7931e]/50 hover:bg-[#181818]"
-    >
-      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/[0.06] text-[#f7931e]">
-        <Icon type={icon} size={32} />
-      </div>
+        <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#f28c28]">
+          Keep Sharing
+        </p>
 
-      <div className="flex-1">
-        <h2 className="text-xl font-semibold md:text-2xl">
-          {title}
+        <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-semibold tracking-tight sm:text-6xl">
+          Give someone their next Griffin moment.
         </h2>
 
-        <p className="mt-1 text-base leading-relaxed text-white/50 md:text-lg">
-          {description}
+        <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-white/40 sm:text-base">
+          One link can start a discovery, a conversation,
+          or a moment worth gathering for.
         </p>
-      </div>
 
-      <span className="text-2xl text-white/40 transition group-hover:translate-x-1 group-hover:text-[#f7931e]">
-        →
-      </span>
-    </a>
-  );
-}
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mb-5 text-sm font-semibold tracking-[0.35em] text-[#f7931e]">
-      {children}
-    </div>
-  );
-}
+          <a
+            href={referralPath}
+            className="rounded-full bg-[#f28c28] px-7 py-3.5 text-sm font-bold text-black"
+          >
+            Discover Griffin Coffee
+          </a>
 
-function NavItem({
-  icon,
-  label,
-  href,
-  active = false,
-}: {
-  icon: "home" | "coffee" | "qr";
-  label: string;
-  href: string;
-  active?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      className={`relative flex h-[78px] flex-col items-center justify-center gap-1 transition ${
-        active
-          ? "text-[#f7931e]"
-          : "text-white/45 hover:text-[#f7931e]"
-      }`}
-    >
-      {active && (
-        <span className="absolute left-0 right-0 top-0 mx-auto h-[2px] max-w-[200px] bg-[#f7931e]" />
+          <button
+            type="button"
+            onClick={shareGriffin}
+            disabled={sharing}
+            className="rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white disabled:opacity-50"
+          >
+            {sharing ? "Sharing..." : "Share Griffin"}
+          </button>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================================================
+          MOBILE NAV
+      ========================================================== */}
+
+      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#090909]/95 backdrop-blur-xl">
+
+        <div className="mx-auto grid max-w-lg grid-cols-4">
+
+          <a
+            href="/"
+            className="flex flex-col items-center gap-1 px-2 py-3 text-white/45 transition hover:text-white"
+          >
+            <span className="text-lg">⌂</span>
+            <span className="text-[9px] font-semibold">
+              Home
+            </span>
+          </a>
+
+          <div className="flex flex-col items-center gap-1 px-2 py-3 text-[#f28c28]">
+            <span className="text-lg">♙</span>
+            <span className="text-[9px] font-semibold">
+              My Page
+            </span>
+          </div>
+
+          <a
+            href="/"
+            className="flex flex-col items-center gap-1 px-2 py-3 text-white/45 transition hover:text-white"
+          >
+            <span className="text-lg">♧</span>
+            <span className="text-[9px] font-semibold">
+              Partners
+            </span>
+          </a>
+
+          <a
+            href="/resources"
+            className="flex flex-col items-center gap-1 px-2 py-3 text-white/45 transition hover:text-white"
+          >
+            <span className="text-lg">▢</span>
+            <span className="text-[9px] font-semibold">
+              Resources
+            </span>
+          </a>
+
+        </div>
+
+      </nav>
+
+
+      {/* =========================================================
+          QR MODAL
+      ========================================================== */}
+
+      {showQR && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 px-5 backdrop-blur-sm">
+
+          <div className="w-full max-w-sm rounded-[2rem] border border-white/10 bg-[#111111] p-7 shadow-2xl">
+
+            <div className="flex items-start justify-between">
+
+              <div>
+
+                <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#f28c28]">
+                  Your QR Code
+                </p>
+
+                <h2 className="mt-2 text-2xl font-semibold">
+                  {partnerName}
+                </h2>
+
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowQR(false)}
+                className="text-xl text-white/40 hover:text-white"
+                aria-label="Close"
+              >
+                ×
+              </button>
+
+            </div>
+
+            <div className="mt-6 flex justify-center rounded-2xl bg-white p-4">
+
+              <QRCodeSVG
+                value={scanLink}
+                size={240}
+                bgColor="#ffffff"
+                fgColor="#111111"
+                level="H"
+                includeMargin={false}
+              />
+
+            </div>
+
+            <p className="mt-4 text-center text-xs text-white/35">
+              {referralCode}
+            </p>
+
+            <button
+              type="button"
+              onClick={downloadQR}
+              className="mt-5 w-full rounded-full bg-[#f28c28] px-5 py-3.5 text-sm font-bold text-black"
+            >
+              Download QR Code
+            </button>
+
+          </div>
+
+        </div>
       )}
 
-      <Icon type={icon} size={23} />
-
-      <span className="text-xs font-medium">
-        {label}
-      </span>
-    </a>
+    </main>
   );
 }

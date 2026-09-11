@@ -1,73 +1,12 @@
-const coffees = [
-  {
-    name: "Evanston Reserve",
-    category: "LIGHT ROAST",
-    format: "Ground Coffee",
-    notes: "Honey • Citrus • Cocoa",
-    description:
-      "A bright, refined light roast with a smooth sweetness and a clean, expressive finish.",
-    image: "/evanston-reserve.webp",
-    link: "https://griffincoffeedrinks.coffeestore.app/catalog/ibcMvat1pkFRt0XUxZfRl",
-    accent: "#D89A16",
-  },
-  {
-    name: "Bronzeville Roast",
-    category: "MEDIUM ROAST",
-    format: "Ground Coffee",
-    notes: "Milk Chocolate • Honey • Roasted Peanuts",
-    description:
-      "Balanced and approachable, with comforting chocolate notes, gentle sweetness, and roasted character.",
-    image: "/bronzeville-roast.webp",
-    link: "https://griffincoffeedrinks.coffeestore.app/catalog/t82hubRhPPQH_vn3wcdPC",
-    accent: "#C75B20",
-  },
-  {
-    name: "Humboldt Blend",
-    category: "DARK ROAST",
-    format: "Ground Coffee",
-    notes: "Dark Cocoa • Toasted Walnut • Caramelized Brown Sugar",
-    description:
-      "Bold and full-bodied with deep cocoa, toasted nuttiness, and a rich caramelized sweetness.",
-    image: "/humboldt-blend.webp",
-    link: "https://griffincoffeedrinks.coffeestore.app/catalog/lABMWbKaXnVqENa5OUexS",
-    accent: "#1759D1",
-  },
-  {
-    name: "Riverdale Decaf",
-    category: "DARK ROAST • DECAF",
-    format: "Ground Coffee",
-    notes: "Dark Chocolate • Smooth • Full",
-    description:
-      "A rich, satisfying dark roast experience for those moments when you want the coffee without the caffeine.",
-    image: "/riverdale-decaf.webp",
-    link: "https://griffincoffeedrinks.coffeestore.app/catalog/2Qsgaduj-HxvDcGFPZS83",
-    accent: "#7BAF36",
-  },
-  {
-    name: "Evanston Reserve",
-    category: "LIGHT ROAST",
-    format: "Coffee Pods",
-    notes: "Honey • Citrus • Cocoa",
-    description:
-      "The bright character of Evanston Reserve in a convenient pod made for your everyday ritual.",
-    image: "/evanston-pods.webp",
-    link: "https://griffincoffeedrinks.coffeestore.app/catalog/m7cxV2HtIOBvzN_THpZFC",
-    accent: "#D89A16",
-  },
-  {
-    name: "Humboldt Blend",
-    category: "DARK ROAST",
-    format: "Coffee Pods",
-    notes: "Dark Cocoa • Toasted Walnut • Caramelized Brown Sugar",
-    description:
-      "Bold Humboldt character in a convenient pod, bringing depth and richness to every cup.",
-    image: "/humboldt-pods.webp",
-    link: "https://griffincoffeedrinks.coffeestore.app/catalog/y9UhVqIbCDE6S_Ne6_CTK",
-    accent: "#1759D1",
-  },
-];
+import InstallHubButton from "./components/InstallHubButton";
+import AddToHomeScreenButton from "./components/AddToHomeScreenButton";
+import { partners } from "@/data/partners";
+import { getAllPartnerStats } from "@/lib/tracking";
 
-export default function CoffeePage() {
+export const dynamic = "force-dynamic";
+
+export default async function CoffeePage() {
+  const stats = await getAllPartnerStats();
   return (
     <main className="min-h-screen bg-[#f5f3ef] text-[#111111]">
 
@@ -75,7 +14,7 @@ export default function CoffeePage() {
           HERO
       ========================================================= */}
 
-      <section className="relative min-h-[68vh] overflow-hidden bg-[#111111] text-white">
+      <section className="relative min-h-[52vh] overflow-hidden bg-[#111111] text-white">
 
         <img
           src="/hero-gathering.png"
@@ -85,161 +24,200 @@ export default function CoffeePage() {
 
         <div className="absolute inset-0 bg-black/60" />
 
-        <div className="relative z-10 mx-auto flex min-h-[68vh] max-w-7xl flex-col px-6 py-5">
+        <div className="relative z-10 mx-auto flex min-h-[52vh] max-w-7xl flex-col px-6 py-4">
 
-          {/* Header */}
+          <header className="relative w-full">
+  <a href="/" aria-label="Griffin Coffee home" className="block">
+    <img
+      src="/gc-bird-name.png"
+      alt="Griffin Coffee"
+      className="h-24 w-auto sm:h-28"
+    />
+  </a>
 
-          <header className="flex items-center justify-between">
-            <a href="/" aria-label="Griffin Coffee home">
-              <img
-                src="/gc-bird-name.png"
-                alt="Griffin Coffee"
-                className="h-32 w-auto sm:h-40"
-              />
-            </a>
-          </header>
+  <div className="mt-4 flex flex-wrap items-center justify-end gap-2 sm:absolute sm:right-0 sm:top-0 sm:mt-0">
+    <InstallHubButton />
+    <AddToHomeScreenButton />
+  </div>
+</header>
 
           {/* Hero Copy */}
 
-          <div className="mt-auto max-w-4xl pb-12 pt-24">
+          <div className="mt-auto max-w-4xl pb-10 pt-12">
 
-            <p className="text-lg font-semibold uppercase tracking-[0.25em] text-[#f28c28] sm:text-2xl sm:tracking-[0.35em]">
-              Coffee Worth Gathering For
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#f28c28] sm:text-base sm:tracking-[0.3em]">
+              The Griffin Partner Tribe
             </p>
 
-            <h1 className="mt-5 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-8xl">
-              Coffee for the
+            <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+              Share Griffin.
               <br />
-              moments that matter.
+              Create moments worth gathering for.
             </h1>
 
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">
-              Griffin Coffee was created for more than the cup. It&apos;s
-              coffee for the mornings that start something, the afternoons
-              that keep you going, the conversations that bring people
-              together, and the moments worth slowing down for.
+            <p className="mt-5 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
+              Griffin Partners help introduce more people to Griffin Coffee —
+              one conversation, one recommendation, and one shared experience
+              at a time.
             </p>
-
-            <a
-              href="#collection"
-              className="mt-9 inline-flex rounded-full bg-[#f28c28] px-7 py-4 text-sm font-semibold text-[#111111] transition hover:scale-[1.02]"
-            >
-              Explore the Coffee
-            </a>
 
           </div>
         </div>
       </section>
 
       {/* =========================================================
-          COLLECTION INTRO
+          PARTNER TRACKING
       ========================================================= */}
 
-      <section
-        id="collection"
-        className="bg-[#f5f3ef] px-6 py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-[#f5f3ef] px-6 py-10 sm:py-12">
 
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+        <div className="mx-auto max-w-5xl">
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#f28c28]">
-                The Griffin Coffee Collection
+              <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#f28c28]">
+                Partner Activity
               </p>
 
-              <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1] tracking-[-0.035em] sm:text-6xl">
-                Six coffees.
-                <br />
-                One Griffin experience.
+              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+                Griffin in motion.
               </h2>
             </div>
 
-            <p className="max-w-xl text-base leading-7 text-black/55 lg:pb-2">
-              From bright light roasts to bold dark blends and convenient
-              coffee pods, Griffin Coffee gives you more ways to enjoy a cup
-              worth gathering for.
+            <p className="max-w-md text-xl leading-5 text-black/45 sm:text-right">
+              Every click, scan, and share helps more people discover the
+              Griffin Coffee experience.
             </p>
 
           </div>
 
-          {/* Product Grid */}
+          {/* Tracking Grid */}
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid overflow-hidden rounded-[22px] border border-black/10 bg-white sm:grid-cols-3">
 
-            {coffees.map((coffee, index) => (
+            {/* Clicks */}
 
-              <article
-                key={`${coffee.name}-${coffee.format}`}
-                className="group overflow-hidden rounded-[28px] border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-              >
+            <div className="p-6 sm:border-r sm:border-black/10">
 
-                {/* Product Image */}
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-black/40">
+                Clicks
+              </p>
 
-                <div className="relative flex h-[360px] items-center justify-center overflow-hidden bg-[#111111]">
+              <p className="mt-2 text-4xl font-semibold tracking-[-0.04em] text-[#111111]">
+                {stats.clicks}
+              </p>
 
-                  <img
-                    src={coffee.image}
-                    alt={`${coffee.name} ${coffee.format}`}
-                    className="h-full w-full object-contain p-7 transition duration-500 group-hover:scale-[1.03]"
-                  />
+              <p className="mt-1 text-[10px] text-black/35">
+                Partner link visits
+              </p>
 
-                  <div className="absolute left-5 top-5 rounded-full border border-white/15 bg-black/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
+            </div>
 
-                </div>
+            {/* Scans */}
 
-                {/* Product Information */}
+            <div className="border-t border-black/10 p-6 sm:border-r sm:border-t-0">
 
-                <div className="p-7">
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-black/40">
+                Scans
+              </p>
 
-                  <div className="flex items-center justify-between gap-3">
+              <p className="mt-2 text-4xl font-semibold tracking-[-0.04em] text-[#111111]">
+                {stats.scans}
+              </p>
 
-                    <p
-                      className="text-[11px] font-bold uppercase tracking-[0.2em]"
-                      style={{ color: coffee.accent }}
-                    >
-                      {coffee.category}
-                    </p>
+              <p className="mt-1 text-[10px] text-black/35">
+                QR code scans
+              </p>
 
-                    <span className="rounded-full bg-[#f5f3ef] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-black/55">
-                      {coffee.format}
-                    </span>
+            </div>
 
-                  </div>
+            {/* Shares */}
 
-                  <h3 className="mt-4 text-3xl font-semibold tracking-[-0.03em]">
-                    {coffee.name}
-                  </h3>
+            <div className="border-t border-black/10 p-6 sm:border-t-0">
 
-                  <p className="mt-3 text-sm font-medium leading-6 text-black/70">
-                    {coffee.notes}
-                  </p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-black/40">
+                Shares
+              </p>
 
-                  <p className="mt-4 text-sm leading-6 text-black/50">
-                    {coffee.description}
-                  </p>
+              <p className="mt-2 text-4xl font-semibold tracking-[-0.04em] text-[#111111]">
+                {stats.shares}
+              </p>
 
-                  <a
-                    href={coffee.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#111111] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#f28c28] hover:text-[#111111]"
-                  >
-                    Shop {coffee.name}
-                    <span className="ml-2">→</span>
-                  </a>
+              <p className="mt-1 text-[10px] text-black/35">
+                Griffin shares
+              </p>
 
-                </div>
-
-              </article>
-
-            ))}
+            </div>
 
           </div>
+
         </div>
+
       </section>
+
+   {/* =========================================================
+    PARTNER INTRO
+========================================================= */}
+
+{/* Partner Profiles */}
+
+<div className="mx-auto mt-10 w-full max-w-[300px] sm:max-w-5xl">
+  <div className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+
+    {partners.map((partner) => (
+      <article
+        key={partner.slug}
+        className="group overflow-hidden rounded-[18px] border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+      >
+
+        {/* Profile Image */}
+
+        <div className="relative h-[190px] overflow-hidden bg-[#111111] sm:h-[160px]">
+
+          <img
+            src={partner.image}
+            alt={`${partner.name} Griffin Partner`}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+
+          <div className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur">
+            PARTNER
+          </div>
+
+        </div>
+
+        {/* Partner Information */}
+
+        <div className="p-4">
+
+          <p className="text-[8px] font-bold uppercase tracking-[0.16em] text-[#f28c28]">
+            GRIFFIN PARTNER
+          </p>
+
+          <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.03em]">
+            {partner.name}
+          </h3>
+
+          <p className="mt-1.5 text-[11px] font-medium text-black/55">
+            Griffin Growth Partner
+          </p>
+
+          <a
+            href={`/partners/${partner.slug}`}
+            className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-[#111111] px-3 py-2.5 text-[10px] font-semibold text-white transition hover:bg-[#f28c28] hover:text-[#111111]"
+          >
+            View Profile
+            <span className="ml-1.5">→</span>
+          </a>
+
+        </div>
+
+      </article>
+    ))}
+
+  </div>
+</div>
 
       {/* =========================================================
           BRAND MOMENT
