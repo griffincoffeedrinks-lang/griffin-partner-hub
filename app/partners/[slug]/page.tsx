@@ -61,8 +61,9 @@ export default function PartnerPage() {
   const referralCode = partner.referralCode;
   const referralPath = `/r/${referralCode}`;
 
-  const productionBaseUrl =
-    "https://griffin-partner-2df3gz9oe-griff6.vercel.app";
+  // Use the current deployment origin so preview QR codes stay on preview
+  // and production QR codes automatically use the production domain.
+  const productionBaseUrl = window.location.origin;
 
   const trackedLink = `${productionBaseUrl}${referralPath}`;
   const scanLink = `${productionBaseUrl}${referralPath}?source=scan`;
