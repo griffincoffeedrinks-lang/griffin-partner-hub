@@ -23,3 +23,15 @@ body {
 }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--griffin-cobalt); outline-offset: 3px; }
+
+/* Native-app-like navigation and device safe areas */
+.app-tabbar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+body {
+  overscroll-behavior-y: contain;
+}
+@media (display-mode: standalone) {
+  html, body { min-height: 100%; }
+  body { padding-top: env(safe-area-inset-top); }
+}

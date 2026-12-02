@@ -85,7 +85,7 @@ export default function PartnerPage() {
 
   return (
     <main className="min-h-screen bg-[#f7f5f0] pb-24 text-[#171717]">
-      <header className="border-b border-black/10 bg-white">
+      <header className="sticky top-0 z-40 border-b border-black/10 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
           <button type="button" onClick={() => router.push("/")} aria-label="Return to Griffin Partner Hub" className="flex items-center">
             <img src="/griffin-logo.png" alt="Griffin Coffee" className="h-10 w-auto object-contain sm:h-12" />
@@ -157,7 +157,7 @@ export default function PartnerPage() {
 
       <footer className="border-t border-black/10 bg-white px-5 py-6 text-center text-xs text-black/45">© 2026 Griffin Coffee · Coffee Worth Gathering For.</footer>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-black/10 bg-white/95 backdrop-blur-xl sm:hidden"><div className="mx-auto grid max-w-lg grid-cols-3"><a href="/" className="flex min-h-14 flex-col items-center justify-center gap-1 text-black/55"><span className="text-lg">⌂</span><span className="text-[10px] font-semibold">Home</span></a><span className="flex min-h-14 flex-col items-center justify-center gap-1 text-[#c96b1d]"><span className="text-lg">♙</span><span className="text-[10px] font-semibold">My Page</span></span><a href="/resources" className="flex min-h-14 flex-col items-center justify-center gap-1 text-black/55"><span className="text-lg">▢</span><span className="text-[10px] font-semibold">Resources</span></a></div></nav>
+      <nav className="app-tabbar fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 backdrop-blur-xl sm:hidden"><div className="mx-auto grid max-w-lg grid-cols-3"><a href="/" className="flex min-h-14 flex-col items-center justify-center gap-1 text-black/55"><span className="text-lg">⌂</span><span className="text-[10px] font-semibold">Home</span></a><span className="flex min-h-14 flex-col items-center justify-center gap-1 text-[#c96b1d]"><span className="text-lg">♙</span><span className="text-[10px] font-semibold">My Page</span></span><a href="/resources" className="flex min-h-14 flex-col items-center justify-center gap-1 text-black/55"><span className="text-lg">▢</span><span className="text-[10px] font-semibold">Resources</span></a></div></nav>
 
       {showQR && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-5 backdrop-blur-sm"><div className="w-full max-w-sm rounded-3xl bg-white p-6 text-[#171717] shadow-2xl"><div className="flex items-start justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#c96b1d]">Your QR code</p><h2 className="mt-1 text-2xl font-semibold">{partnerName}</h2></div><button type="button" onClick={() => setShowQR(false)} className="text-2xl text-black/40" aria-label="Close">×</button></div><div className="mt-5 flex justify-center rounded-2xl border border-black/5 bg-white p-4"><QRCodeSVG value={scanLink} size={240} bgColor="#ffffff" fgColor="#111111" level="H" includeMargin={false} /></div><p className="mt-3 text-center text-xs font-bold tracking-[.22em] text-[#c96b1d]">{referralCode}</p><button type="button" onClick={downloadQR} className="mt-5 min-h-12 w-full rounded-full bg-[#f28c28] text-sm font-bold">Download QR code</button></div></div>}
     </main>

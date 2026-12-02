@@ -17,7 +17,7 @@ const resources = [
 export default async function PartnerHubPage() {
   const stats = await getAllPartnerStats();
   return (
-    <main className="min-h-screen bg-[#f7f5f0] text-[#171717]">
+    <main className="min-h-screen bg-[#f7f5f0] pb-20 text-[#171717] sm:pb-0">
       <section className="relative h-[35vh] min-h-[300px] overflow-hidden bg-[#151515] text-white max-md:h-auto max-md:min-h-[400px]">
         <div className="absolute inset-0">
           <img src="/hero-gathering.png" alt="" className="h-full w-full object-cover opacity-35" />
@@ -72,7 +72,7 @@ export default async function PartnerHubPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.25em] text-[#c96b1d]">Your partner toolkit</p><h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Everything you need to share.</h2></div><Link href="/resources" className="text-sm font-bold underline decoration-[#c96b1d] underline-offset-4">All resources →</Link></div>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{resources.map((resource) => <Link key={resource.number} href={resource.href} className="rounded-2xl border border-black/10 bg-white p-6 transition hover:border-[#c96b1d]/50 hover:shadow-md"><span className="text-xs font-bold tracking-[.2em] text-[#c96b1d]">{resource.number}</span><h3 className="mt-4 text-xl font-semibold">{resource.title}</h3><p className="mt-2 text-sm leading-6 text-black/55">{resource.detail}</p><span className="mt-5 inline-block text-sm font-semibold">Explore resource →</span></Link>)}</div>
       </section>
-      <footer className="border-t border-black/10 bg-white px-5 py-7 sm:px-8"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 text-sm text-black/45 sm:flex-row"><span>© 2026 Griffin Coffee. All rights reserved.</span><span>Coffee Worth Gathering For.</span></div></footer>
+      <nav className="app-tabbar fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 backdrop-blur-xl sm:hidden"><div className="mx-auto grid max-w-lg grid-cols-3"><a href="/" aria-current="page" className="flex min-h-16 flex-col items-center justify-center gap-1 text-[#c96b1d]"><span className="text-xl">⌂</span><span className="text-[10px] font-semibold">Home</span></a><a href="#partners" className="flex min-h-16 flex-col items-center justify-center gap-1 text-black/55"><span className="text-xl">♙</span><span className="text-[10px] font-semibold">Partners</span></a><Link href="/resources" className="flex min-h-16 flex-col items-center justify-center gap-1 text-black/55"><span className="text-xl">▤</span><span className="text-[10px] font-semibold">Resources</span></Link></div></nav>\n      <footer className="border-t border-black/10 bg-white px-5 py-7 pb-24 sm:px-8 sm:pb-7"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 text-sm text-black/45 sm:flex-row"><span>© 2026 Griffin Coffee. All rights reserved.</span><span>Coffee Worth Gathering For.</span></div></footer>
     </main>
   );
 }
