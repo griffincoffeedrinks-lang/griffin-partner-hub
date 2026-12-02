@@ -98,28 +98,19 @@ export default function KnowGriffinPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/brand-moment.webp"
-            alt=""
-            className="h-full w-full object-cover opacity-25"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#171717]/55 via-[#171717]/70 to-[#f7f5f0]" />
-        </div>
-
-        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
+      <section className="bg-[#eee9df]">
+        <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
           <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
             Know Griffin
           </p>
 
-          <h1 className="mt-4 max-w-3xl text-[2.7rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl">
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">
             Know the coffee.
             <br />
             Know the why.
           </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-6 text-black/60 sm:text-lg sm:leading-7">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
             Everything a Griffin Partner needs to know about
             our coffee, our purpose, and the experience we are
             creating.
@@ -128,7 +119,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* The Coffee */}
-      <section className="mx-auto max-w-5xl px-4 sm:px-8">
+      <section className="mx-auto max-w-5xl px-4 pt-9 sm:px-8 sm:pt-12">
         <div className="mb-7 px-1">
           <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
             The Coffee
@@ -176,7 +167,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Roast Profiles */}
-      <section className="mx-auto mt-12 max-w-5xl px-4 sm:mt-16 sm:px-8">
+      <section className="mx-auto mt-8 max-w-5xl px-4 sm:mt-16 sm:px-8">
         <div className="mb-7 px-1">
           <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
             Roast Profiles
@@ -260,7 +251,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Why */}
-      <section className="mx-auto mt-16 max-w-5xl px-5 sm:mt-24 sm:px-8">
+      <section className="mx-auto mt-10 max-w-5xl px-5 sm:mt-12 sm:px-8">
         <div className="overflow-hidden rounded-[24px] border border-[#f28c28]/20 bg-white">
           <div className="border-b border-black/10 px-5 py-6 sm:px-8 sm:py-8">
             <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
@@ -282,7 +273,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* How */}
-      <section className="mx-auto mt-5 max-w-5xl px-5 sm:px-8">
+      <section className="mx-auto mt-3 max-w-5xl px-5 sm:px-8">
         <div className="rounded-[24px] border border-black/10 bg-white p-5 sm:p-8">
           <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Our How
@@ -302,7 +293,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* What */}
-      <section className="mx-auto mt-5 max-w-5xl px-5 sm:px-8">
+      <section className="mx-auto mt-3 max-w-5xl px-5 sm:px-8">
         <div className="rounded-[24px] border border-black/10 bg-white p-5 sm:p-8">
           <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Our What
@@ -321,7 +312,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Brand Promise */}
-      <section className="mx-auto mt-16 max-w-5xl px-5 text-center sm:mt-24 sm:px-8">
+      <section className="mx-auto mt-10 max-w-5xl px-5 text-center sm:mt-12 sm:px-8">
         <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
           Brand Promise
         </p>
@@ -336,7 +327,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Emotional Invitations */}
-      <section className="mx-auto mt-12 max-w-5xl px-5 sm:px-8">
+      <section className="mx-auto mt-8 max-w-5xl px-5 sm:px-8">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-[22px] border border-black/10 bg-white p-6 text-center sm:p-8">
             <p className="text-lg font-medium italic text-[#171717]/85 sm:text-xl">
@@ -353,7 +344,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Mission */}
-      <section className="mx-auto mt-16 max-w-5xl px-5 sm:mt-24 sm:px-8">
+      <section className="mx-auto mt-10 max-w-5xl px-5 sm:mt-12 sm:px-8">
         <div className="rounded-[24px] border border-black/10 bg-white p-6 sm:p-10">
           <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Mission
@@ -368,7 +359,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Vision */}
-      <section className="mx-auto mt-5 max-w-5xl px-5 sm:px-8">
+      <section className="mx-auto mt-3 max-w-5xl px-5 sm:px-8">
         <div className="rounded-[24px] border border-black/10 bg-white p-6 sm:p-10">
           <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Vision
@@ -382,7 +373,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Partner Takeaway */}
-      <section className="mx-auto mt-16 max-w-5xl px-5 sm:mt-24 sm:px-8">
+      <section className="mx-auto mt-10 max-w-5xl px-5 sm:mt-12 sm:px-8">
         <div className="relative overflow-hidden rounded-[24px] bg-[#f28c28] px-6 py-8 text-black sm:px-10 sm:py-10">
           <p className="text-[9px] font-bold uppercase tracking-[0.35em]">
             Remember This
