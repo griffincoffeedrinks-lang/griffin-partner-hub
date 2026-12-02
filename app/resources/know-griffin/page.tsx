@@ -39,28 +39,7 @@ const roasts = [
   },
 ];
 
-const roastLevels = [
-  {
-    label: "LIGHT",
-    roast: "Evanston Reserve",
-    description: "Bright, lively, fruit-forward",
-  },
-  {
-    label: "MEDIUM",
-    roast: "Bronzeville Roast",
-    description: "Smooth, comforting, full-bodied",
-  },
-  {
-    label: "DARK",
-    roast: "Humboldt Blend",
-    description: "Bold, rich, deep, velvety",
-  },
-  {
-    label: "DECAF",
-    roast: "Riverdale Decaf",
-    description: "Full-bodied flavor without caffeine",
-  },
-];
+
 
 export default function KnowGriffinPage() {
   return (
@@ -114,8 +93,7 @@ export default function KnowGriffinPage() {
             coffee to the right person.
           </p>
         </div>
-
-  
+      </section>
 
       {/* Roast Profiles */}
       <section className="mx-auto mt-8 max-w-5xl px-4 sm:mt-16 sm:px-8">
