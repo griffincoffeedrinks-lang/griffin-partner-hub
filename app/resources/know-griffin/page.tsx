@@ -99,51 +99,23 @@ export default function KnowGriffinPage() {
 
       {/* The Coffee */}
       <section className="mx-auto max-w-5xl px-4 pt-9 sm:px-8 sm:pt-12">
-        <div className="mb-7 px-1">
+        <div className="mb-7 px-1 text-center">
           <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
             The Coffee
           </p>
 
-          <h2 className="mt-2 whitespace-nowrap text-[clamp(1.15rem,3.2vw,2rem)] font-semibold tracking-[-0.035em]">
+          <h2 className="mt-2 text-center text-[clamp(1.15rem,3.2vw,2rem)] font-semibold tracking-[-0.035em]">
             Know the coffee. Know the why.
           </h2>
 
-          <p className="mt-3 max-w-xl text-sm leading-6 text-black/55">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-black/55">
             Four distinct coffee experiences. Knowing the
             difference helps you introduce the right Griffin
             coffee to the right person.
           </p>
         </div>
 
-        {/* Roast Quick Reference */}
-        <div className="overflow-hidden rounded-[22px] border border-black/10 bg-white">
-          {roastLevels.map((item, index) => (
-            <div
-              key={item.roast}
-              className={`flex items-center gap-4 px-4 py-4 sm:px-6 ${
-                index !== roastLevels.length - 1
-                  ? "border-b border-black/10"
-                  : ""
-              }`}
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#f28c28]/30 bg-[#f28c28]/10">
-                <span className="text-[8px] font-bold tracking-[0.08em] text-[#c96b1d]">
-                  {item.label}
-                </span>
-              </div>
-
-              <div className="min-w-0">
-                <p className="text-sm font-semibold">
-                  {item.roast}
-                </p>
-                <p className="mt-0.5 text-[11px] text-black/45">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+  
 
       {/* Roast Profiles */}
       <section className="mx-auto mt-8 max-w-5xl px-4 sm:mt-16 sm:px-8">
