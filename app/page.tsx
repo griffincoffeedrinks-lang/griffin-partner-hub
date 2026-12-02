@@ -18,26 +18,26 @@ export default async function PartnerHubPage() {
   const stats = await getAllPartnerStats();
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#171717]">
-      <section className="relative overflow-hidden bg-[#151515] text-white">
+      <section className="relative min-h-[620px] overflow-hidden bg-[#151515] text-white lg:min-h-[680px]">
         <div className="absolute inset-0">
           <img src="/hero-gathering.png" alt="" className="h-full w-full object-cover opacity-35" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#111]/95 via-[#111]/75 to-[#111]/45" />
         </div>
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-5 sm:px-8 sm:pb-24">
+        <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col px-5 pb-10 pt-4 sm:px-8 sm:pb-12 lg:min-h-[680px]">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <Link href="/" aria-label="Griffin Partner Hub">
-              <img src="/gc-bird-name.png" alt="Griffin Coffee" className="h-20 w-auto sm:h-24" />
+              <img src="/gc-bird-name.png" alt="Griffin Coffee" className="h-14 w-auto sm:h-16" />
             </Link>
             <div className="flex flex-wrap items-center gap-2">
               <InstallHubButton />
               <AddToHomeScreenButton />
             </div>
           </header>
-          <div className="max-w-3xl pt-12 sm:pt-20">
+          <div className="my-auto max-w-5xl py-10 sm:py-12">
             <p className="text-xs font-bold uppercase tracking-[.28em] text-[#f28c28]">The Griffin Partner Hub</p>
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.03] tracking-[-.045em] sm:text-6xl lg:text-7xl">Share Griffin.<br />Create moments worth gathering for.</h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">Your home for sharing the Griffin Coffee experience, connecting with your community, and finding the tools you need along the way.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <h1 className="mt-4 max-w-5xl text-4xl font-semibold leading-[1.04] tracking-[-.045em] sm:text-5xl lg:text-6xl">Share Griffin.<br />Create moments worth gathering for.</h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">Your home for sharing the Griffin Coffee experience, connecting with your community, and finding the tools you need along the way.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
               <a href="#partners" className="rounded-full bg-[#f28c28] px-6 py-3.5 text-sm font-bold text-[#171717] transition hover:bg-[#ffad5b]">Find your partner page</a>
               <Link href="/resources" className="rounded-full border border-white/35 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Explore partner resources</Link>
             </div>
