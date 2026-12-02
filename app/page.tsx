@@ -37,10 +37,7 @@ export default async function PartnerHubPage() {
             <p className="text-xs font-bold uppercase tracking-[.28em] text-[#f28c28]">The Griffin Partner Hub</p>
             <h1 className="mt-2 max-w-5xl text-3xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-4xl lg:text-[42px]">Share Griffin.<br />Create moments worth gathering for.</h1>
             <p className="mt-2 max-w-2xl text-sm leading-5 text-white/75 sm:text-base sm:leading-6">Your home for sharing the Griffin Coffee experience, connecting with your community, and finding the tools you need along the way.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <a href="#partners" className="rounded-full bg-[#f28c28] px-5 py-2.5 text-xs font-bold text-[#171717] transition hover:bg-[#ffad5b]">Find your partner page</a>
-              <Link href="/resources" className="rounded-full border border-white/35 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/10">Explore partner resources</Link>
-            </div>
+
           </div>
         </div>
       </section>
