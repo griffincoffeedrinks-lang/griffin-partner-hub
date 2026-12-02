@@ -77,6 +77,13 @@ export const partners: Partner[] = [
   referralCode: "GC2510",
   image: "/q.png",
 },
+  {
+    id: "imogene",
+    slug: "imogene",
+    name: "Imogene",
+    referralCode: "GC2511",
+    image: "/imogene.png",
+  },
 ];
 
 export function getPartnerByReferralCode(
