@@ -62,7 +62,7 @@ export default function PartnerPage() {
   const referralPath = `/r/${referralCode}`;
 
   const productionBaseUrl =
-    "https://griffin-partner-hub.vercel.app";
+    "https://griffin-partner-2df3gz9oe-griff6.vercel.app";
 
   const trackedLink = `${productionBaseUrl}${referralPath}`;
   const scanLink = `${productionBaseUrl}${referralPath}?source=scan`;
