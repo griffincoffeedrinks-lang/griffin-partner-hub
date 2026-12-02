@@ -375,49 +375,7 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* Mobile Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#090909]/95 backdrop-blur-xl">
-        <div className="mx-auto grid max-w-lg grid-cols-4">
-          <Link
-            href="/"
-            className="flex min-h-[64px] flex-col items-center justify-center gap-1 text-white/45 transition hover:text-white"
-          >
-            <span className="text-xl leading-none">⌂</span>
-            <span className="text-[8px] uppercase tracking-[0.14em]">
-              Home
-            </span>
-          </Link>
-
-          <Link
-            href="/"
-            className="flex min-h-[64px] flex-col items-center justify-center gap-1 text-white/45 transition hover:text-white"
-          >
-            <span className="text-xl leading-none">♙</span>
-            <span className="text-[8px] uppercase tracking-[0.14em]">
-              My Page
-            </span>
-          </Link>
-
-          <Link
-            href="/"
-            className="flex min-h-[64px] flex-col items-center justify-center gap-1 text-white/45 transition hover:text-white"
-          >
-            <span className="text-xl leading-none">♧</span>
-            <span className="text-[8px] uppercase tracking-[0.14em]">
-              Partners
-            </span>
-          </Link>
-
-          <Link
-            href="/resources"
-            className="flex min-h-[64px] flex-col items-center justify-center gap-1 text-[#f47b20]"
-          >
-            <span className="text-xl leading-none">▤</span>
-            <span className="text-[8px] font-semibold uppercase tracking-[0.14em]">
-              Resources
-            </span>
-          </Link>
-        </div>
-      </nav>
+      <nav className="app-tabbar fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 backdrop-blur-xl"><div className="mx-auto grid max-w-lg grid-cols-3"><a href="/" className="flex min-h-16 flex-col items-center justify-center gap-1 text-black/55 transition hover:text-[#c96b1d]"><span className="text-xl">⌂</span><span className="text-[10px] font-semibold">Home</span></a><a href="/#partners" className="flex min-h-16 flex-col items-center justify-center gap-1 text-black/55 transition hover:text-[#c96b1d]"><span className="text-xl">♙</span><span className="text-[10px] font-semibold">Partners</span></a><a href="/resources" aria-current="page" className="flex min-h-16 flex-col items-center justify-center gap-1 text-[#c96b1d]"><span className="text-xl">▤</span><span className="text-[10px] font-semibold">Resources</span></a></div></nav>
     </main>
   );
 }
