@@ -97,27 +97,6 @@ export default function KnowGriffinPage() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="bg-[#eee9df]">
-        <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
-          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
-            Know Griffin
-          </p>
-
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">
-            Know the coffee.
-            <br />
-            Know the why.
-          </h1>
-
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
-            Everything a Griffin Partner needs to know about
-            our coffee, our purpose, and the experience we are
-            creating.
-          </p>
-        </div>
-      </section>
-
       {/* The Coffee */}
       <section className="mx-auto max-w-5xl px-4 pt-9 sm:px-8 sm:pt-12">
         <div className="mb-7 px-1">
@@ -125,8 +104,8 @@ export default function KnowGriffinPage() {
             The Coffee
           </p>
 
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Know your options.
+          <h2 className="mt-2 whitespace-nowrap text-[clamp(1.15rem,3.2vw,2rem)] font-semibold tracking-[-0.035em]">
+            Know the coffee. Know the why.
           </h2>
 
           <p className="mt-3 max-w-xl text-sm leading-6 text-black/55">
