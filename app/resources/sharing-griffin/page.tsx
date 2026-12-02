@@ -58,7 +58,7 @@ const roastMatches = [
     description:
       "For someone who prefers bold, rich, deep coffee.",
     href: "/resources/know-griffin",
-    accent: "bg-[#111111]",
+    accent: "bg-white",
   },
   {
     name: "Riverdale Decaf",
@@ -71,9 +71,9 @@ const roastMatches = [
 
 export default function SharingGriffinPage() {
   return (
-    <main className="min-h-screen bg-[#090909] pb-20 text-white">
+    <main className="min-h-screen bg-[#f7f5f0] pb-24 text-[#171717]">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f7f5f0]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 sm:h-[76px] sm:px-8">
           <Link
             href="/resources"
@@ -82,15 +82,15 @@ export default function SharingGriffinPage() {
             <img
               src="/griffin-logo-wht.png"
               alt="Griffin Coffee"
-              className="h-10 w-auto object-contain sm:h-12"
+              className="h-10 w-auto object-contain sm:h-10"
             />
 
-            <div className="hidden border-l border-white/20 pl-3 sm:block">
+            <div className="hidden border-l border-black/10 pl-3 sm:block">
               <div className="text-[11px] font-semibold uppercase tracking-[0.28em]">
                 Griffin
               </div>
 
-              <div className="text-[9px] uppercase tracking-[0.3em] text-white/50">
+              <div className="text-[9px] uppercase tracking-[0.3em] text-black/50">
                 Partner Hub
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function SharingGriffinPage() {
 
           <Link
             href="/resources"
-            className="flex min-h-[42px] items-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 transition hover:border-white/25 hover:bg-white/[0.07]"
+            className="flex min-h-[42px] items-center rounded-full border border-black/10 bg-black/[0.03] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#171717]/80 transition hover:border-white/25 hover:bg-white/[0.07]"
           >
             Resources
           </Link>
@@ -114,13 +114,13 @@ export default function SharingGriffinPage() {
             className="h-full w-full object-cover opacity-25"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/55 via-[#090909]/75 to-[#090909]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/55 via-[#090909]/75 to-[#f7f5f0]" />
 
           <div className="absolute -right-32 top-10 h-72 w-72 rounded-full bg-[#164f91]/20 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-24">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#f47b20]">
+        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
             Sharing Griffin
           </p>
 
@@ -130,7 +130,7 @@ export default function SharingGriffinPage() {
             <span className="text-[#d8c4a4]">Start the conversation.</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-6 text-white/65 sm:text-lg sm:leading-7">
+          <p className="mt-5 max-w-xl text-[15px] leading-6 text-black/60 sm:text-lg sm:leading-7">
             Sharing Griffin is about creating an invitation—not
             making a pitch.
           </p>
@@ -142,7 +142,7 @@ export default function SharingGriffinPage() {
         <div className="mx-auto max-w-5xl">
           <div className="rounded-[24px] border border-black/10 bg-[#d5c2a5] p-6 shadow-xl sm:p-10">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-lg text-white shadow-md">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-lg text-[#171717] shadow-md">
                 ☕
               </div>
 
@@ -163,7 +163,7 @@ export default function SharingGriffinPage() {
               someone an opportunity to experience Griffin.
             </p>
 
-            <div className="mt-7 rounded-xl border-l-4 border-[#f47b20] bg-white/30 px-5 py-4">
+            <div className="mt-7 rounded-xl border-l-4 border-[#f28c28] bg-white/30 px-5 py-4">
               <p className="text-sm font-semibold tracking-wide text-[#111111]">
                 Listen. Discover. Introduce. Invite.
               </p>
@@ -173,7 +173,7 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* How to Share */}
-      <section className="bg-[#f1e8da] px-4 py-12 text-[#111111] sm:py-16">
+      <section className="bg-white px-4 py-12 text-[#111111] sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="mb-7 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -197,7 +197,7 @@ export default function SharingGriffinPage() {
                 className="rounded-[20px] border border-black/10 bg-white/70 p-5 shadow-sm sm:p-6"
               >
                 <div className="flex gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-white">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-[#171717]">
                     0{index + 1}
                   </div>
 
@@ -218,7 +218,7 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* Conversation Starters */}
-      <section className="bg-[#090909] px-4 py-14 text-white sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#171717] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f5d9ae]">
@@ -229,7 +229,7 @@ export default function SharingGriffinPage() {
               You don't need a script.
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/70">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-black/65">
               Use simple questions to let the conversation
               develop naturally.
             </p>
@@ -239,15 +239,15 @@ export default function SharingGriffinPage() {
             {conversations.map((conversation) => (
               <div
                 key={conversation.question}
-                className="rounded-[20px] border border-white/15 bg-white/[0.10] p-5 backdrop-blur-sm sm:p-6"
+                className="rounded-[20px] border border-black/10 bg-white/[0.10] p-5 backdrop-blur-sm sm:p-6"
               >
-                <div className="mb-4 h-1 w-10 rounded-full bg-[#f47b20]" />
+                <div className="mb-4 h-1 w-10 rounded-full bg-[#f28c28]" />
 
-                <p className="text-sm font-medium leading-6 text-white/95">
+                <p className="text-sm font-medium leading-6 text-[#171717]/95">
                   {conversation.question}
                 </p>
 
-                <p className="mt-3 text-[11px] leading-5 text-white/55">
+                <p className="mt-3 text-[11px] leading-5 text-black/55">
                   {conversation.use}
                 </p>
               </div>
@@ -257,7 +257,7 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* Match the Coffee */}
-      <section className="bg-[#e4d5bd] px-4 py-14 text-[#111111] sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#111111] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-7 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -282,7 +282,7 @@ export default function SharingGriffinPage() {
                 className="group flex items-center gap-4 rounded-[20px] border border-black/10 bg-white/75 p-4 shadow-sm transition active:scale-[0.99] sm:p-5 sm:hover:-translate-y-0.5 sm:hover:bg-white"
               >
                 <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${roast.accent} text-[9px] font-bold text-white shadow-sm`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${roast.accent} text-[9px] font-bold text-[#171717] shadow-sm`}
                 >
                   0{index + 1}
                 </div>
@@ -312,9 +312,9 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* Invitation */}
-      <section className="bg-[#090909] px-5 py-16 sm:py-24">
+      <section className="bg-[#f7f5f0] px-5 py-16 sm:py-24">
         <div className="mx-auto max-w-5xl">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#f47b20] px-6 py-9 text-black shadow-2xl sm:px-10 sm:py-12">
+          <div className="relative overflow-hidden rounded-[28px] bg-[#f28c28] px-6 py-9 text-black shadow-2xl sm:px-10 sm:py-12">
             <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border-[28px] border-black/10" />
 
             <div className="relative">
@@ -339,11 +339,11 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* Brand Connection */}
-      <section className="bg-[#090909] px-5 pb-12 text-center text-white sm:pb-16">
+      <section className="bg-[#f7f5f0] px-5 pb-12 text-center text-[#171717] sm:pb-16">
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto mb-8 h-px w-20 bg-[#174f8f]" />
 
-          <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#f47b20]">
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
             Remember
           </p>
 
@@ -353,11 +353,11 @@ export default function SharingGriffinPage() {
 
           <div className="mx-auto mt-6 flex items-center justify-center gap-3">
             <div className="h-px w-10 bg-[#174f8f]/60" />
-            <div className="h-1.5 w-1.5 rounded-full bg-[#f47b20]" />
+            <div className="h-1.5 w-1.5 rounded-full bg-[#f28c28]" />
             <div className="h-px w-10 bg-[#174f8f]/60" />
           </div>
 
-          <p className="mx-auto mt-6 max-w-md text-sm leading-6 text-white/45">
+          <p className="mx-auto mt-6 max-w-md text-sm leading-6 text-black/45">
             Every interaction is an opportunity to help someone
             discover something worth sharing.
           </p>
@@ -365,10 +365,10 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* Back */}
-      <section className="bg-[#090909] px-5 pb-12 text-center sm:pb-16">
+      <section className="bg-[#f7f5f0] px-5 pb-12 text-center sm:pb-16">
         <Link
           href="/resources"
-          className="inline-flex min-h-[48px] items-center rounded-full bg-[#f47b20] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
+          className="inline-flex min-h-[48px] items-center rounded-full bg-[#f28c28] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
         >
           Back to Resources
         </Link>

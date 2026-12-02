@@ -95,9 +95,9 @@ const eventFlow = [
 
 export default function ExperiencesEventsPage() {
   return (
-    <main className="min-h-screen bg-[#090909] pb-20 text-white">
+    <main className="min-h-screen bg-[#f7f5f0] pb-24 text-[#171717]">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f7f5f0]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 sm:h-[76px] sm:px-8">
           <Link
             href="/resources"
@@ -106,15 +106,15 @@ export default function ExperiencesEventsPage() {
             <img
               src="/griffin-logo-wht.png"
               alt="Griffin Coffee"
-              className="h-10 w-auto object-contain sm:h-12"
+              className="h-10 w-auto object-contain sm:h-10"
             />
 
-            <div className="hidden border-l border-white/20 pl-3 sm:block">
+            <div className="hidden border-l border-black/10 pl-3 sm:block">
               <div className="text-[11px] font-semibold uppercase tracking-[0.28em]">
                 Griffin
               </div>
 
-              <div className="text-[9px] uppercase tracking-[0.3em] text-white/50">
+              <div className="text-[9px] uppercase tracking-[0.3em] text-black/50">
                 Partner Hub
               </div>
             </div>
@@ -122,7 +122,7 @@ export default function ExperiencesEventsPage() {
 
           <Link
             href="/resources"
-            className="flex min-h-[42px] items-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 transition hover:border-white/25"
+            className="flex min-h-[42px] items-center rounded-full border border-black/10 bg-black/[0.03] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#171717]/80 transition hover:border-white/25"
           >
             Resources
           </Link>
@@ -138,13 +138,13 @@ export default function ExperiencesEventsPage() {
             className="h-full w-full object-cover opacity-30"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/50 via-[#090909]/75 to-[#090909]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#171717]/45 via-[#090909]/75 to-[#f7f5f0]" />
 
           <div className="absolute -right-24 top-16 h-72 w-72 rounded-full bg-[#174f8f]/20 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-24">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#f47b20]">
+        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
             Experiences & Events
           </p>
 
@@ -156,7 +156,7 @@ export default function ExperiencesEventsPage() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-6 text-white/65 sm:text-lg sm:leading-7">
+          <p className="mt-5 max-w-xl text-[15px] leading-6 text-black/60 sm:text-lg sm:leading-7">
             Simple playbooks, checklists, and conversation ideas
             to help you bring Griffin into gatherings and
             community experiences.
@@ -165,7 +165,7 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Philosophy */}
-      <section className="bg-[#d8c4a4] px-5 py-10 text-[#111111] sm:py-14">
+      <section className="bg-[#eee9df] px-5 py-10 text-[#111111] sm:py-14">
         <div className="mx-auto max-w-5xl">
           <div className="rounded-[24px] border border-black/10 bg-[#eadfcf] p-6 shadow-xl sm:p-10">
             <p className="text-[9px] font-bold uppercase tracking-[0.35em] text-[#174f8f]">
@@ -185,7 +185,7 @@ export default function ExperiencesEventsPage() {
               want to share.
             </p>
 
-            <div className="mt-7 border-l-4 border-[#f47b20] bg-white/30 px-5 py-4">
+            <div className="mt-7 border-l-4 border-[#f28c28] bg-white/30 px-5 py-4">
               <p className="text-sm font-semibold">
                 Create the moment. Share the coffee. Build the connection.
               </p>
@@ -195,7 +195,7 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Experience Types */}
-      <section className="bg-[#f1e8da] px-4 py-12 text-[#111111] sm:py-16">
+      <section className="bg-white px-4 py-12 text-[#111111] sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -218,7 +218,7 @@ export default function ExperiencesEventsPage() {
                 key={experience.number}
                 className="rounded-[22px] border border-black/10 bg-white p-5 shadow-sm sm:p-6"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-white">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-[#171717]">
                   {experience.number}
                 </div>
 
@@ -246,10 +246,10 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Tasting Playbook */}
-      <section className="bg-[#090909] px-4 py-14 text-white sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#171717] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f47b20]">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
               Tasting Playbook
             </p>
 
@@ -257,7 +257,7 @@ export default function ExperiencesEventsPage() {
               Five steps. No script required.
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-black/50">
               Use this flow whenever you're introducing someone
               to Griffin for the first time.
             </p>
@@ -267,10 +267,10 @@ export default function ExperiencesEventsPage() {
             {tastingSteps.map((step, index) => (
               <div
                 key={step.title}
-                className="rounded-[20px] border border-white/10 bg-[#151515] p-5 sm:p-6"
+                className="rounded-[20px] border border-black/10 bg-white p-5 sm:p-6"
               >
                 <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f47b20] text-[10px] font-bold text-black">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f28c28] text-[10px] font-bold text-black">
                     0{index + 1}
                   </div>
 
@@ -279,7 +279,7 @@ export default function ExperiencesEventsPage() {
                       {step.title}
                     </h3>
 
-                    <p className="mt-2 text-[12px] leading-5 text-white/50 sm:text-sm sm:leading-6">
+                    <p className="mt-2 text-[12px] leading-5 text-black/50 sm:text-sm sm:leading-6">
                       {step.description}
                     </p>
                   </div>
@@ -291,7 +291,7 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Event Checklist */}
-      <section className="bg-[#e4d5bd] px-4 py-14 text-[#111111] sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#111111] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -314,7 +314,7 @@ export default function ExperiencesEventsPage() {
                 key={item}
                 className="flex items-center gap-4 rounded-[18px] border border-black/10 bg-white/75 p-4 shadow-sm"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-white">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[#171717]">
                   <span className="text-sm">✓</span>
                 </div>
 
@@ -328,7 +328,7 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Event Flow */}
-      <section className="bg-[#174f8f] px-4 py-14 text-white sm:py-20">
+      <section className="bg-[#174f8f] px-4 py-14 text-[#171717] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f5d9ae]">
@@ -339,7 +339,7 @@ export default function ExperiencesEventsPage() {
               Before. During. After.
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/65">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-black/60">
               A simple framework keeps the experience intentional
               without making it complicated.
             </p>
@@ -349,7 +349,7 @@ export default function ExperiencesEventsPage() {
             {eventFlow.map((item, index) => (
               <div
                 key={item.time}
-                className="rounded-[22px] border border-white/15 bg-white/[0.09] p-5 sm:p-6"
+                className="rounded-[22px] border border-black/10 bg-black/[0.03] p-5 sm:p-6"
               >
                 <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#f5d9ae]">
                   0{index + 1} • {item.time}
@@ -359,7 +359,7 @@ export default function ExperiencesEventsPage() {
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-[12px] leading-5 text-white/60">
+                <p className="mt-3 text-[12px] leading-5 text-black/60">
                   {item.description}
                 </p>
               </div>
@@ -369,7 +369,7 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Conversation Prompts */}
-      <section className="bg-[#f1e8da] px-4 py-14 text-[#111111] sm:py-20">
+      <section className="bg-white px-4 py-14 text-[#111111] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -392,7 +392,7 @@ export default function ExperiencesEventsPage() {
                 key={prompt}
                 className="rounded-[20px] border border-black/10 bg-white p-5 shadow-sm"
               >
-                <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#f47b20] text-[10px] font-bold text-black">
+                <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#f28c28] text-[10px] font-bold text-black">
                   0{index + 1}
                 </div>
 
@@ -406,11 +406,11 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Host Guide */}
-      <section className="bg-[#090909] px-5 py-16 sm:py-24">
+      <section className="bg-[#f7f5f0] px-5 py-16 sm:py-24">
         <div className="mx-auto max-w-5xl">
-          <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#111111]">
-            <div className="border-b border-white/10 bg-[#151515] px-6 py-6 sm:px-10">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#f47b20]">
+          <div className="overflow-hidden rounded-[28px] border border-black/10 bg-white">
+            <div className="border-b border-black/10 bg-white px-6 py-6 sm:px-10">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
                 Host Guide
               </p>
 
@@ -420,7 +420,7 @@ export default function ExperiencesEventsPage() {
             </div>
 
             <div className="px-6 py-7 sm:px-10 sm:py-9">
-              <div className="rounded-2xl bg-[#d8c4a4] p-5 text-[#111111] sm:p-7">
+              <div className="rounded-2xl bg-[#eee9df] p-5 text-[#111111] sm:p-7">
                 <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#174f8f]">
                   Simple Introduction
                 </p>
@@ -433,20 +433,20 @@ export default function ExperiencesEventsPage() {
                 </p>
               </div>
 
-              <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7">
-                <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#f47b20]">
+              <div className="mt-5 rounded-2xl border border-black/10 bg-black/[0.03] p-5 sm:p-7">
+                <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#c96b1d]">
                   Then Ask
                 </p>
 
-                <p className="mt-3 text-sm leading-6 text-white/55">
+                <p className="mt-3 text-sm leading-6 text-black/55">
                   “What kind of coffee do you usually drink?”
                 </p>
 
-                <p className="mt-2 text-sm leading-6 text-white/55">
+                <p className="mt-2 text-sm leading-6 text-black/55">
                   “Do you like it bright, smooth, or bold?”
                 </p>
 
-                <p className="mt-2 text-sm leading-6 text-white/55">
+                <p className="mt-2 text-sm leading-6 text-black/55">
                   “Want to see which Griffin fits you?”
                 </p>
               </div>
@@ -456,7 +456,7 @@ export default function ExperiencesEventsPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[#090909] px-5 pb-12 text-center sm:pb-16">
+      <section className="bg-[#f7f5f0] px-5 pb-12 text-center sm:pb-16">
         <div className="mx-auto max-w-2xl">
           <div className="mx-auto h-px w-16 bg-[#174f8f]" />
 
@@ -464,7 +464,7 @@ export default function ExperiencesEventsPage() {
             Coffee Worth Gathering For.
           </p>
 
-          <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-white/40">
+          <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-black/40">
             The best Griffin experiences don't feel like
             marketing. They feel like people enjoying coffee
             together.
@@ -472,7 +472,7 @@ export default function ExperiencesEventsPage() {
 
           <Link
             href="/resources"
-            className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#f47b20] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
+            className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#f28c28] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
           >
             Back to Resources
           </Link>

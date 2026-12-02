@@ -102,9 +102,9 @@ const supportSteps = [
 
 export default function PartnerHelpPage() {
   return (
-    <main className="min-h-screen bg-[#090909] pb-20 text-white">
+    <main className="min-h-screen bg-[#f7f5f0] pb-24 text-[#171717]">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f7f5f0]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 sm:h-[76px] sm:px-8">
           <Link
             href="/resources"
@@ -113,15 +113,15 @@ export default function PartnerHelpPage() {
             <img
               src="/griffin-logo-wht.png"
               alt="Griffin Coffee"
-              className="h-10 w-auto object-contain sm:h-12"
+              className="h-10 w-auto object-contain sm:h-10"
             />
 
-            <div className="hidden border-l border-white/20 pl-3 sm:block">
+            <div className="hidden border-l border-black/10 pl-3 sm:block">
               <div className="text-[11px] font-semibold uppercase tracking-[0.28em]">
                 Griffin
               </div>
 
-              <div className="text-[9px] uppercase tracking-[0.3em] text-white/50">
+              <div className="text-[9px] uppercase tracking-[0.3em] text-black/50">
                 Partner Hub
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function PartnerHelpPage() {
 
           <Link
             href="/resources"
-            className="flex min-h-[42px] items-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 transition hover:border-white/25"
+            className="flex min-h-[42px] items-center rounded-full border border-black/10 bg-black/[0.03] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#171717]/80 transition hover:border-white/25"
           >
             Resources
           </Link>
@@ -145,13 +145,13 @@ export default function PartnerHelpPage() {
             className="h-full w-full object-cover opacity-25"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/50 via-[#090909]/80 to-[#090909]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#171717]/45 via-[#171717]/60 to-[#f7f5f0]" />
 
           <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#174f8f]/20 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-24">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#f47b20]">
+        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
             Partner Help
           </p>
 
@@ -163,7 +163,7 @@ export default function PartnerHelpPage() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-6 text-white/65 sm:text-lg sm:leading-7">
+          <p className="mt-5 max-w-xl text-[15px] leading-6 text-black/60 sm:text-lg sm:leading-7">
             Quick answers, troubleshooting, and guidance for
             getting the most out of your Griffin Partner Hub.
           </p>
@@ -171,7 +171,7 @@ export default function PartnerHelpPage() {
       </section>
 
       {/* Quick Help */}
-      <section className="bg-[#d8c4a4] px-5 py-10 text-[#111111] sm:py-14">
+      <section className="bg-[#eee9df] px-5 py-10 text-[#111111] sm:py-14">
         <div className="mx-auto max-w-5xl">
           <div className="mb-7 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -191,7 +191,7 @@ export default function PartnerHelpPage() {
                 className="group rounded-[22px] border border-black/10 bg-[#eadfcf] p-5 shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-[#171717]">
                     {item.number}
                   </div>
 
@@ -218,7 +218,7 @@ export default function PartnerHelpPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-[#f1e8da] px-4 py-12 text-[#111111] sm:py-16">
+      <section className="bg-white px-4 py-12 text-[#111111] sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -237,7 +237,7 @@ export default function PartnerHelpPage() {
                 className="group rounded-[20px] border border-black/10 bg-white shadow-sm"
               >
                 <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[9px] font-bold text-white">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[9px] font-bold text-[#171717]">
                     {String(index + 1).padStart(2, "0")}
                   </div>
 
@@ -262,10 +262,10 @@ export default function PartnerHelpPage() {
       </section>
 
       {/* Troubleshooting */}
-      <section className="bg-[#090909] px-4 py-14 text-white sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#171717] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f47b20]">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
               Troubleshooting
             </p>
 
@@ -273,7 +273,7 @@ export default function PartnerHelpPage() {
               Something not working?
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-black/50">
               Try these quick fixes before reaching out for help.
             </p>
           </div>
@@ -282,10 +282,10 @@ export default function PartnerHelpPage() {
             {troubleshooting.map((item, index) => (
               <div
                 key={item.problem}
-                className="rounded-[22px] border border-white/10 bg-[#151515] p-5 sm:p-6"
+                className="rounded-[22px] border border-black/10 bg-white p-5 sm:p-6"
               >
                 <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f47b20] text-[10px] font-bold text-black">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f28c28] text-[10px] font-bold text-black">
                     0{index + 1}
                   </div>
 
@@ -294,7 +294,7 @@ export default function PartnerHelpPage() {
                       {item.problem}
                     </h3>
 
-                    <p className="mt-2 text-[12px] leading-5 text-white/50 sm:text-sm sm:leading-6">
+                    <p className="mt-2 text-[12px] leading-5 text-black/50 sm:text-sm sm:leading-6">
                       {item.solution}
                     </p>
                   </div>
@@ -306,7 +306,7 @@ export default function PartnerHelpPage() {
       </section>
 
       {/* Installation Help */}
-      <section className="bg-[#174f8f] px-4 py-14 text-white sm:py-20">
+      <section className="bg-[#174f8f] px-4 py-14 text-[#171717] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
@@ -318,7 +318,7 @@ export default function PartnerHelpPage() {
                 Keep Griffin close.
               </h2>
 
-              <p className="mt-4 text-sm leading-6 text-white/65">
+              <p className="mt-4 text-sm leading-6 text-black/60">
                 The Partner Hub can be added to your device for
                 quick access to your Partner Page, resources, and
                 Griffin tools.
@@ -326,35 +326,35 @@ export default function PartnerHelpPage() {
 
               <Link
                 href="/"
-                className="mt-6 inline-flex min-h-[46px] items-center rounded-full bg-[#f47b20] px-5 text-[9px] font-bold uppercase tracking-[0.18em] text-black"
+                className="mt-6 inline-flex min-h-[46px] items-center rounded-full bg-[#f28c28] px-5 text-[9px] font-bold uppercase tracking-[0.18em] text-black"
               >
                 Return to Hub
               </Link>
             </div>
 
-            <div className="rounded-[22px] border border-white/15 bg-white/[0.09] p-5 sm:p-6">
+            <div className="rounded-[22px] border border-black/10 bg-black/[0.03] p-5 sm:p-6">
               <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#f5d9ae]">
                 iPhone
               </p>
 
-              <div className="mt-4 space-y-3 text-sm leading-6 text-white/70">
+              <div className="mt-4 space-y-3 text-sm leading-6 text-black/65">
                 <p>
-                  <strong className="text-white">1.</strong> Open
+                  <strong className="text-[#171717]">1.</strong> Open
                   the Partner Hub in Safari.
                 </p>
 
                 <p>
-                  <strong className="text-white">2.</strong> Tap the
+                  <strong className="text-[#171717]">2.</strong> Tap the
                   Share button.
                 </p>
 
                 <p>
-                  <strong className="text-white">3.</strong> Choose
+                  <strong className="text-[#171717]">3.</strong> Choose
                   Add to Home Screen.
                 </p>
 
                 <p>
-                  <strong className="text-white">4.</strong> Tap Add.
+                  <strong className="text-[#171717]">4.</strong> Tap Add.
                 </p>
               </div>
             </div>
@@ -363,7 +363,7 @@ export default function PartnerHelpPage() {
       </section>
 
       {/* Contact Support */}
-      <section className="bg-[#e4d5bd] px-4 py-14 text-[#111111] sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#111111] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="rounded-[26px] border border-black/10 bg-white/80 p-6 shadow-sm sm:p-10">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -384,9 +384,9 @@ export default function PartnerHelpPage() {
               {supportSteps.map((step, index) => (
                 <div
                   key={step}
-                  className="flex items-center gap-3 rounded-xl bg-[#f1e8da] p-4"
+                  className="flex items-center gap-3 rounded-xl bg-white p-4"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[9px] font-bold text-white">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[9px] font-bold text-[#171717]">
                     0{index + 1}
                   </div>
 
@@ -397,7 +397,7 @@ export default function PartnerHelpPage() {
               ))}
             </div>
 
-            <div className="mt-7 border-l-4 border-[#f47b20] bg-[#f1e8da] px-5 py-4">
+            <div className="mt-7 border-l-4 border-[#f28c28] bg-white px-5 py-4">
               <p className="text-[12px] leading-5 text-black/60">
                 Support contact information can be added here
                 once Griffin's preferred partner support channel
@@ -409,7 +409,7 @@ export default function PartnerHelpPage() {
       </section>
 
       {/* Final */}
-      <section className="bg-[#090909] px-5 py-16 text-center sm:py-20">
+      <section className="bg-[#f7f5f0] px-5 py-16 text-center sm:py-20">
         <div className="mx-auto max-w-2xl">
           <div className="mx-auto h-px w-16 bg-[#174f8f]" />
 
@@ -417,14 +417,14 @@ export default function PartnerHelpPage() {
             You're part of the Griffin community.
           </p>
 
-          <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-white/40">
+          <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-black/40">
             We're here to help you share the coffee, create
             experiences, and keep moving forward.
           </p>
 
           <Link
             href="/resources"
-            className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#f47b20] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
+            className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#f28c28] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
           >
             Back to Resources
           </Link>

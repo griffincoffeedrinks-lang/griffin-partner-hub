@@ -64,9 +64,9 @@ const roastLevels = [
 
 export default function KnowGriffinPage() {
   return (
-    <main className="min-h-screen bg-[#090909] pb-20 text-white">
+    <main className="min-h-screen bg-[#f7f5f0] pb-24 text-[#171717]">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f7f5f0]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 sm:h-[76px] sm:px-8">
           <Link
             href="/resources"
@@ -75,14 +75,14 @@ export default function KnowGriffinPage() {
             <img
               src="/griffin-logo-wht.png"
               alt="Griffin Coffee"
-              className="h-10 w-auto object-contain sm:h-12"
+              className="h-10 w-auto object-contain sm:h-10"
             />
 
-            <div className="hidden border-l border-white/20 pl-3 sm:block">
+            <div className="hidden border-l border-black/10 pl-3 sm:block">
               <div className="text-[11px] font-semibold uppercase tracking-[0.28em]">
                 Griffin
               </div>
-              <div className="text-[9px] uppercase tracking-[0.3em] text-white/50">
+              <div className="text-[9px] uppercase tracking-[0.3em] text-black/50">
                 Partner Hub
               </div>
             </div>
@@ -90,7 +90,7 @@ export default function KnowGriffinPage() {
 
           <Link
             href="/resources"
-            className="flex min-h-[42px] items-center rounded-full border border-white/15 bg-white/[0.03] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80"
+            className="flex min-h-[42px] items-center rounded-full border border-black/10 bg-black/[0.03] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#171717]/80"
           >
             Resources
           </Link>
@@ -105,11 +105,11 @@ export default function KnowGriffinPage() {
             alt=""
             className="h-full w-full object-cover opacity-25"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/65 via-[#090909]/85 to-[#090909]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#171717]/55 via-[#171717]/70 to-[#f7f5f0]" />
         </div>
 
-        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-24">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#f47b20]">
+        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
             Know Griffin
           </p>
 
@@ -119,7 +119,7 @@ export default function KnowGriffinPage() {
             Know the why.
           </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-6 text-white/60 sm:text-lg sm:leading-7">
+          <p className="mt-5 max-w-xl text-[15px] leading-6 text-black/60 sm:text-lg sm:leading-7">
             Everything a Griffin Partner needs to know about
             our coffee, our purpose, and the experience we are
             creating.
@@ -130,7 +130,7 @@ export default function KnowGriffinPage() {
       {/* The Coffee */}
       <section className="mx-auto max-w-5xl px-4 sm:px-8">
         <div className="mb-7 px-1">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f47b20]">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
             The Coffee
           </p>
 
@@ -138,7 +138,7 @@ export default function KnowGriffinPage() {
             Know your options.
           </h2>
 
-          <p className="mt-3 max-w-xl text-sm leading-6 text-white/55">
+          <p className="mt-3 max-w-xl text-sm leading-6 text-black/55">
             Four distinct coffee experiences. Knowing the
             difference helps you introduce the right Griffin
             coffee to the right person.
@@ -146,18 +146,18 @@ export default function KnowGriffinPage() {
         </div>
 
         {/* Roast Quick Reference */}
-        <div className="overflow-hidden rounded-[22px] border border-white/10 bg-[#111111]">
+        <div className="overflow-hidden rounded-[22px] border border-black/10 bg-white">
           {roastLevels.map((item, index) => (
             <div
               key={item.roast}
               className={`flex items-center gap-4 px-4 py-4 sm:px-6 ${
                 index !== roastLevels.length - 1
-                  ? "border-b border-white/10"
+                  ? "border-b border-black/10"
                   : ""
               }`}
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#f47b20]/30 bg-[#f47b20]/10">
-                <span className="text-[8px] font-bold tracking-[0.08em] text-[#f47b20]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#f28c28]/30 bg-[#f28c28]/10">
+                <span className="text-[8px] font-bold tracking-[0.08em] text-[#c96b1d]">
                   {item.label}
                 </span>
               </div>
@@ -166,7 +166,7 @@ export default function KnowGriffinPage() {
                 <p className="text-sm font-semibold">
                   {item.roast}
                 </p>
-                <p className="mt-0.5 text-[11px] text-white/45">
+                <p className="mt-0.5 text-[11px] text-black/45">
                   {item.description}
                 </p>
               </div>
@@ -178,7 +178,7 @@ export default function KnowGriffinPage() {
       {/* Roast Profiles */}
       <section className="mx-auto mt-12 max-w-5xl px-4 sm:mt-16 sm:px-8">
         <div className="mb-7 px-1">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f47b20]">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
             Roast Profiles
           </p>
 
@@ -191,7 +191,7 @@ export default function KnowGriffinPage() {
           {roasts.map((roast, index) => (
             <article
               key={roast.name}
-              className="overflow-hidden rounded-[22px] border border-white/10 bg-[#111111]"
+              className="overflow-hidden rounded-[22px] border border-black/10 bg-white"
             >
               <div className="flex flex-col sm:flex-row">
                 {/* Image */}
@@ -205,12 +205,12 @@ export default function KnowGriffinPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-black/20" />
 
                   <div className="absolute bottom-4 left-4">
-                    <span className="rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm">
+                    <span className="rounded-full border border-black/10 bg-black/50 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm">
                       {roast.type}
                     </span>
                   </div>
 
-                  <div className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-[10px] font-semibold text-white/70 backdrop-blur-sm">
+                  <div className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-[10px] font-semibold text-black/65 backdrop-blur-sm">
                     0{index + 1}
                   </div>
                 </div>
@@ -221,31 +221,31 @@ export default function KnowGriffinPage() {
                     {roast.name}
                   </h3>
 
-                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#f47b20]">
+                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#c96b1d]">
                     {roast.origin}
                   </p>
 
-                  <p className="mt-4 text-[13px] leading-5 text-white/60 sm:text-sm sm:leading-6">
+                  <p className="mt-4 text-[13px] leading-5 text-black/60 sm:text-sm sm:leading-6">
                     {roast.description}
                   </p>
 
-                  <div className="mt-5 border-t border-white/10 pt-4">
-                    <p className="text-[8px] font-semibold uppercase tracking-[0.25em] text-white/35">
+                  <div className="mt-5 border-t border-black/10 pt-4">
+                    <p className="text-[8px] font-semibold uppercase tracking-[0.25em] text-black/40">
                       Flavor Character
                     </p>
 
-                    <p className="mt-1.5 text-xs leading-5 text-white/70">
+                    <p className="mt-1.5 text-xs leading-5 text-black/65">
                       {roast.profile}
                     </p>
                   </div>
 
                   {roast.name === "Riverdale Decaf" && (
-                    <div className="mt-4 rounded-xl border border-[#f47b20]/15 bg-[#f47b20]/[0.05] px-4 py-3">
-                      <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#f47b20]">
+                    <div className="mt-4 rounded-xl border border-[#f28c28]/15 bg-[#f28c28]/[0.05] px-4 py-3">
+                      <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#c96b1d]">
                         Decaf
                       </p>
 
-                      <p className="mt-1 text-[11px] leading-5 text-white/55">
+                      <p className="mt-1 text-[11px] leading-5 text-black/55">
                         Swiss Water Process removes 99.9% of
                         caffeine while preserving the coffee&apos;s
                         natural flavors and characteristics.
@@ -261,9 +261,9 @@ export default function KnowGriffinPage() {
 
       {/* Why */}
       <section className="mx-auto mt-16 max-w-5xl px-5 sm:mt-24 sm:px-8">
-        <div className="overflow-hidden rounded-[24px] border border-[#f47b20]/20 bg-[#111111]">
-          <div className="border-b border-white/10 px-5 py-6 sm:px-8 sm:py-8">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#f47b20]">
+        <div className="overflow-hidden rounded-[24px] border border-[#f28c28]/20 bg-white">
+          <div className="border-b border-black/10 px-5 py-6 sm:px-8 sm:py-8">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
               Our Why
             </p>
 
@@ -273,7 +273,7 @@ export default function KnowGriffinPage() {
           </div>
 
           <div className="px-5 py-7 sm:px-8 sm:py-10">
-            <p className="text-xl font-medium leading-8 tracking-tight text-white sm:text-3xl sm:leading-[1.35]">
+            <p className="text-xl font-medium leading-8 tracking-tight text-[#171717] sm:text-3xl sm:leading-[1.35]">
               We believe a great cup of coffee helps you start
               strong, keep going, and move forward.
             </p>
@@ -283,8 +283,8 @@ export default function KnowGriffinPage() {
 
       {/* How */}
       <section className="mx-auto mt-5 max-w-5xl px-5 sm:px-8">
-        <div className="rounded-[24px] border border-white/10 bg-[#111111] p-5 sm:p-8">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#f47b20]">
+        <div className="rounded-[24px] border border-black/10 bg-white p-5 sm:p-8">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Our How
           </p>
 
@@ -292,7 +292,7 @@ export default function KnowGriffinPage() {
             How we bring it to life.
           </h2>
 
-          <p className="mt-5 text-sm leading-6 text-white/60 sm:text-base sm:leading-7">
+          <p className="mt-5 text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
             We make premium coffee part of the moments that
             matter—from the first cup of the morning to the
             conversations, challenges, and celebrations that
@@ -303,8 +303,8 @@ export default function KnowGriffinPage() {
 
       {/* What */}
       <section className="mx-auto mt-5 max-w-5xl px-5 sm:px-8">
-        <div className="rounded-[24px] border border-white/10 bg-[#111111] p-5 sm:p-8">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#f47b20]">
+        <div className="rounded-[24px] border border-black/10 bg-white p-5 sm:p-8">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Our What
           </p>
 
@@ -312,7 +312,7 @@ export default function KnowGriffinPage() {
             What we do.
           </h2>
 
-          <p className="mt-5 text-sm leading-6 text-white/60 sm:text-base sm:leading-7">
+          <p className="mt-5 text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
             We roast and deliver premium coffee through retail,
             subscriptions, wholesale, corporate, and community
             partnerships.
@@ -322,7 +322,7 @@ export default function KnowGriffinPage() {
 
       {/* Brand Promise */}
       <section className="mx-auto mt-16 max-w-5xl px-5 text-center sm:mt-24 sm:px-8">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#f47b20]">
+        <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
           Brand Promise
         </p>
 
@@ -332,20 +332,20 @@ export default function KnowGriffinPage() {
           moves you forward.
         </h2>
 
-        <div className="mx-auto mt-8 h-px w-16 bg-[#f47b20]/60" />
+        <div className="mx-auto mt-8 h-px w-16 bg-[#f28c28]/60" />
       </section>
 
       {/* Emotional Invitations */}
       <section className="mx-auto mt-12 max-w-5xl px-5 sm:px-8">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[22px] border border-white/10 bg-[#111111] p-6 text-center sm:p-8">
-            <p className="text-lg font-medium italic text-white/85 sm:text-xl">
+          <div className="rounded-[22px] border border-black/10 bg-white p-6 text-center sm:p-8">
+            <p className="text-lg font-medium italic text-[#171717]/85 sm:text-xl">
               Life Begins After Coffee.
             </p>
           </div>
 
-          <div className="rounded-[22px] border border-white/10 bg-[#111111] p-6 text-center sm:p-8">
-            <p className="text-lg font-medium italic text-white/85 sm:text-xl">
+          <div className="rounded-[22px] border border-black/10 bg-white p-6 text-center sm:p-8">
+            <p className="text-lg font-medium italic text-[#171717]/85 sm:text-xl">
               Coffee Worth Gathering For.
             </p>
           </div>
@@ -354,12 +354,12 @@ export default function KnowGriffinPage() {
 
       {/* Mission */}
       <section className="mx-auto mt-16 max-w-5xl px-5 sm:mt-24 sm:px-8">
-        <div className="rounded-[24px] border border-white/10 bg-[#111111] p-6 sm:p-10">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#f47b20]">
+        <div className="rounded-[24px] border border-black/10 bg-white p-6 sm:p-10">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Mission
           </p>
 
-          <blockquote className="mt-5 text-xl font-medium leading-8 tracking-tight text-white sm:text-3xl sm:leading-[1.4]">
+          <blockquote className="mt-5 text-xl font-medium leading-8 tracking-tight text-[#171717] sm:text-3xl sm:leading-[1.4]">
             “We make premium coffee that helps people start
             strong, keep going, and move forward through the
             moments that matter.”
@@ -369,12 +369,12 @@ export default function KnowGriffinPage() {
 
       {/* Vision */}
       <section className="mx-auto mt-5 max-w-5xl px-5 sm:px-8">
-        <div className="rounded-[24px] border border-white/10 bg-[#111111] p-6 sm:p-10">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#f47b20]">
+        <div className="rounded-[24px] border border-black/10 bg-white p-6 sm:p-10">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
             Vision
           </p>
 
-          <blockquote className="mt-5 text-xl font-medium leading-8 tracking-tight text-white sm:text-3xl sm:leading-[1.4]">
+          <blockquote className="mt-5 text-xl font-medium leading-8 tracking-tight text-[#171717] sm:text-3xl sm:leading-[1.4]">
             “To make Griffin Coffee the cup people reach for
             when they&apos;re ready for what&apos;s next.”
           </blockquote>
@@ -383,7 +383,7 @@ export default function KnowGriffinPage() {
 
       {/* Partner Takeaway */}
       <section className="mx-auto mt-16 max-w-5xl px-5 sm:mt-24 sm:px-8">
-        <div className="relative overflow-hidden rounded-[24px] bg-[#f47b20] px-6 py-8 text-black sm:px-10 sm:py-10">
+        <div className="relative overflow-hidden rounded-[24px] bg-[#f28c28] px-6 py-8 text-black sm:px-10 sm:py-10">
           <p className="text-[9px] font-bold uppercase tracking-[0.35em]">
             Remember This
           </p>
@@ -405,7 +405,7 @@ export default function KnowGriffinPage() {
       <section className="px-5 py-12 text-center sm:py-16">
         <Link
           href="/resources"
-          className="inline-flex min-h-[48px] items-center rounded-full bg-[#f47b20] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
+          className="inline-flex min-h-[48px] items-center rounded-full bg-[#f28c28] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
         >
           Back to Resources
         </Link>

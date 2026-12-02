@@ -176,9 +176,9 @@ const weeklyPlan = [
 
 export default function SocialToolkitPage() {
   return (
-    <main className="min-h-screen bg-[#090909] pb-20 text-white">
+    <main className="min-h-screen bg-[#f7f5f0] pb-24 text-[#171717]">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f7f5f0]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 sm:h-[76px] sm:px-8">
           <Link
             href="/resources"
@@ -187,15 +187,15 @@ export default function SocialToolkitPage() {
             <img
               src="/griffin-logo-wht.png"
               alt="Griffin Coffee"
-              className="h-10 w-auto object-contain sm:h-12"
+              className="h-10 w-auto object-contain sm:h-10"
             />
 
-            <div className="hidden border-l border-white/20 pl-3 sm:block">
+            <div className="hidden border-l border-black/10 pl-3 sm:block">
               <div className="text-[11px] font-semibold uppercase tracking-[0.28em]">
                 Griffin
               </div>
 
-              <div className="text-[9px] uppercase tracking-[0.3em] text-white/50">
+              <div className="text-[9px] uppercase tracking-[0.3em] text-black/50">
                 Partner Hub
               </div>
             </div>
@@ -203,7 +203,7 @@ export default function SocialToolkitPage() {
 
           <Link
             href="/resources"
-            className="flex min-h-[42px] items-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 transition hover:border-white/25"
+            className="flex min-h-[42px] items-center rounded-full border border-black/10 bg-black/[0.03] px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#171717]/80 transition hover:border-white/25"
           >
             Resources
           </Link>
@@ -219,13 +219,13 @@ export default function SocialToolkitPage() {
             className="h-full w-full object-cover opacity-25"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/55 via-[#090909]/80 to-[#090909]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/55 via-[#171717]/60 to-[#f7f5f0]" />
 
           <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#174f8f]/20 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-24">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.4em] text-[#f47b20]">
+        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
             Social Toolkit
           </p>
 
@@ -237,7 +237,7 @@ export default function SocialToolkitPage() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-6 text-white/65 sm:text-lg sm:leading-7">
+          <p className="mt-5 max-w-xl text-[15px] leading-6 text-black/60 sm:text-lg sm:leading-7">
             Ready-to-use posts, captions, story sequences, and
             video templates so you can share Griffin without
             having to figure it out yourself.
@@ -246,7 +246,7 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Start Here */}
-      <section className="bg-[#d8c4a4] px-5 py-10 text-[#111111] sm:py-14">
+      <section className="bg-[#eee9df] px-5 py-10 text-[#111111] sm:py-14">
         <div className="mx-auto max-w-5xl">
           <div className="rounded-[24px] border border-black/10 bg-[#eadfcf] p-6 shadow-xl sm:p-10">
             <p className="text-[9px] font-bold uppercase tracking-[0.35em] text-[#174f8f]">
@@ -289,7 +289,7 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Ready to Post */}
-      <section className="bg-[#f1e8da] px-4 py-12 text-[#111111] sm:py-16">
+      <section className="bg-white px-4 py-12 text-[#111111] sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -317,7 +317,7 @@ export default function SocialToolkitPage() {
                     {post.label}
                   </p>
 
-                  <span className="rounded-full bg-[#f47b20]/15 px-3 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-[#a64d0c]">
+                  <span className="rounded-full bg-[#f28c28]/15 px-3 py-1 text-[8px] font-bold uppercase tracking-[0.16em] text-[#a64d0c]">
                     Ready
                   </span>
                 </div>
@@ -326,7 +326,7 @@ export default function SocialToolkitPage() {
                   {post.title}
                 </h3>
 
-                <div className="mt-4 rounded-xl bg-[#f1e8da] p-4">
+                <div className="mt-4 rounded-xl bg-white p-4">
                   <p className="text-sm leading-6 text-black/75">
                     {post.caption}
                   </p>
@@ -344,10 +344,10 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Reels */}
-      <section className="bg-[#090909] px-4 py-14 text-white sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#171717] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f47b20]">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
               Reels & Short Video
             </p>
 
@@ -355,7 +355,7 @@ export default function SocialToolkitPage() {
               Film it with your phone.
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/50">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-black/50">
               No production team required. Follow the shot list,
               add the text, and post.
             </p>
@@ -365,11 +365,11 @@ export default function SocialToolkitPage() {
             {reelTemplates.map((reel) => (
               <div
                 key={reel.title}
-                className="overflow-hidden rounded-[24px] border border-white/10 bg-[#151515]"
+                className="overflow-hidden rounded-[24px] border border-black/10 bg-white"
               >
-                <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+                <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f47b20] text-[10px] font-bold text-black">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f28c28] text-[10px] font-bold text-black">
                       {reel.number}
                     </div>
 
@@ -378,7 +378,7 @@ export default function SocialToolkitPage() {
                         {reel.title}
                       </h3>
 
-                      <p className="mt-0.5 text-[9px] uppercase tracking-[0.16em] text-white/35">
+                      <p className="mt-0.5 text-[9px] uppercase tracking-[0.16em] text-black/40">
                         {reel.time}
                       </p>
                     </div>
@@ -401,7 +401,7 @@ export default function SocialToolkitPage() {
                             0{index + 1}
                           </span>
 
-                          <p className="text-[12px] leading-5 text-white/60">
+                          <p className="text-[12px] leading-5 text-black/60">
                             {step}
                           </p>
                         </div>
@@ -415,7 +415,7 @@ export default function SocialToolkitPage() {
                     </p>
 
                     <div className="mt-3 rounded-xl border border-[#174f8f]/30 bg-[#174f8f]/10 p-4">
-                      <p className="text-sm font-semibold text-white">
+                      <p className="text-sm font-semibold text-[#171717]">
                         {reel.screenText}
                       </p>
                     </div>
@@ -425,7 +425,7 @@ export default function SocialToolkitPage() {
                     </p>
 
                     <div className="mt-3 rounded-xl bg-white/[0.05] p-4">
-                      <p className="text-[12px] leading-5 text-white/60">
+                      <p className="text-[12px] leading-5 text-black/60">
                         {reel.caption}
                       </p>
                     </div>
@@ -438,7 +438,7 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Stories */}
-      <section className="bg-[#e4d5bd] px-4 py-14 text-[#111111] sm:py-20">
+      <section className="bg-[#f7f5f0] px-4 py-14 text-[#111111] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -462,7 +462,7 @@ export default function SocialToolkitPage() {
                 className="rounded-[22px] border border-black/10 bg-white/80 p-5 shadow-sm"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-[#171717]">
                     {story.number}
                   </div>
 
@@ -475,7 +475,7 @@ export default function SocialToolkitPage() {
                   {story.frames.map((frame, index) => (
                     <div
                       key={frame}
-                      className="rounded-xl border border-black/5 bg-[#f1e8da] p-3"
+                      className="rounded-xl border border-black/5 bg-white p-3"
                     >
                       <p className="text-[8px] font-bold uppercase tracking-[0.16em] text-[#174f8f]">
                         Frame {index + 1}
@@ -494,7 +494,7 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Engagement */}
-      <section className="bg-[#174f8f] px-4 py-14 text-white sm:py-20">
+      <section className="bg-[#174f8f] px-4 py-14 text-[#171717] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f5d9ae]">
@@ -505,7 +505,7 @@ export default function SocialToolkitPage() {
               Start a conversation.
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/65">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-black/60">
               Questions create conversations. Conversations create
               opportunities to introduce Griffin naturally.
             </p>
@@ -515,7 +515,7 @@ export default function SocialToolkitPage() {
             {engagementPosts.map((post, index) => (
               <div
                 key={post.question}
-                className="rounded-[20px] border border-white/15 bg-white/[0.09] p-5 sm:p-6"
+                className="rounded-[20px] border border-black/10 bg-black/[0.03] p-5 sm:p-6"
               >
                 <div className="text-[9px] font-bold text-[#f5d9ae]">
                   QUESTION 0{index + 1}
@@ -525,8 +525,8 @@ export default function SocialToolkitPage() {
                   “{post.question}”
                 </p>
 
-                <div className="mt-4 border-l-2 border-[#f47b20] pl-3">
-                  <p className="text-[11px] leading-5 text-white/55">
+                <div className="mt-4 border-l-2 border-[#f28c28] pl-3">
+                  <p className="text-[11px] leading-5 text-black/55">
                     {post.followUp}
                   </p>
                 </div>
@@ -537,7 +537,7 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Weekly Plan */}
-      <section className="bg-[#f1e8da] px-4 py-14 text-[#111111] sm:py-20">
+      <section className="bg-white px-4 py-14 text-[#111111] sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
@@ -588,10 +588,10 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Final Reminder */}
-      <section className="bg-[#090909] px-5 py-16 sm:py-24">
+      <section className="bg-[#f7f5f0] px-5 py-16 sm:py-24">
         <div className="mx-auto max-w-5xl">
-          <div className="rounded-[28px] border border-white/10 bg-[#111111] px-6 py-9 sm:px-10 sm:py-12">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#f47b20]">
+          <div className="rounded-[28px] border border-black/10 bg-white px-6 py-9 sm:px-10 sm:py-12">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
               The Griffin Way
             </p>
 
@@ -603,13 +603,13 @@ export default function SocialToolkitPage() {
               Share the moment.
             </h2>
 
-            <p className="mt-5 max-w-xl text-sm leading-6 text-white/50">
+            <p className="mt-5 max-w-xl text-sm leading-6 text-black/50">
               Your voice matters. These tools give you a starting
               point—not a script. The best Griffin content is
               authentic to the person sharing it.
             </p>
 
-            <div className="mt-7 border-l-2 border-[#f47b20] pl-4">
+            <div className="mt-7 border-l-2 border-[#f28c28] pl-4">
               <p className="text-sm font-medium text-[#d8c4a4]">
                 Coffee Worth Gathering For.
               </p>
@@ -619,10 +619,10 @@ export default function SocialToolkitPage() {
       </section>
 
       {/* Back */}
-      <section className="bg-[#090909] px-5 pb-12 text-center sm:pb-16">
+      <section className="bg-[#f7f5f0] px-5 pb-12 text-center sm:pb-16">
         <Link
           href="/resources"
-          className="inline-flex min-h-[48px] items-center rounded-full bg-[#f47b20] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
+          className="inline-flex min-h-[48px] items-center rounded-full bg-[#f28c28] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition active:scale-[0.98] hover:bg-[#ff8b32]"
         >
           Back to Resources
         </Link>
