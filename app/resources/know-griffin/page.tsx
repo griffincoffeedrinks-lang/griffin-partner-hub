@@ -113,59 +113,59 @@ export default function KnowGriffinPage() {
               key={roast.name}
               className="overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_3px_14px_rgba(0,0,0,.035)]"
             >
-              <div className="flex h-full flex-col">
+              <div className="flex h-full min-h-[230px] flex-row">
                 {/* Image */}
-                <div className="relative h-[168px] shrink-0 overflow-hidden bg-[#eee9df] sm:h-[158px]">
+                <div className="relative w-[36%] min-w-[112px] shrink-0 overflow-hidden bg-[#eee9df] sm:w-[38%]">
                   <img
                     src={roast.image}
                     alt={roast.name}
-                    className="h-full w-full object-contain p-3"
+                    className="h-full min-h-[230px] w-full object-contain p-2 sm:p-3"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-black/20" />
+                  
 
-                  <div className="absolute bottom-4 left-4">
-                    <span className="rounded-full border border-black/10 bg-black/50 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm">
+                  <div className="absolute bottom-3 left-2 sm:left-3">
+                    <span className="rounded-full border border-black/10 bg-white/90 px-2 py-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-black/70 sm:px-3 sm:text-[8px]">
                       {roast.type}
                     </span>
                   </div>
 
-                  <div className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-[10px] font-semibold text-black/65 backdrop-blur-sm">
+                  <div className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[9px] font-semibold text-black/70 sm:left-3 sm:top-3 sm:h-8 sm:w-8">
                     0{index + 1}
                   </div>
                 </div>
 
                 {/* Information */}
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
+                <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
+                  <h3 className="text-sm font-semibold leading-tight tracking-tight sm:text-lg">
                     {roast.name}
                   </h3>
 
-                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#c96b1d]">
+                  <p className="mt-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-[#c96b1d] sm:text-[9px] sm:tracking-[0.18em]">
                     {roast.origin}
                   </p>
 
-                  <p className="mt-3 text-xs leading-5 text-black/60 sm:text-[13px]">
+                  <p className="mt-2 text-[10px] leading-[1.45] text-black/60 sm:mt-3 sm:text-xs sm:leading-5">
                     {roast.description}
                   </p>
 
-                  <div className="mt-4 border-t border-black/10 pt-3">
-                    <p className="text-[8px] font-semibold uppercase tracking-[0.25em] text-black/40">
+                  <div className="mt-2 border-t border-black/10 pt-2 sm:mt-3 sm:pt-3">
+                    <p className="text-[7px] font-semibold uppercase tracking-[0.18em] text-black/40 sm:text-[8px] sm:tracking-[0.25em]">
                       Flavor Character
                     </p>
 
-                    <p className="mt-1.5 text-xs leading-5 text-black/65">
+                    <p className="mt-1 text-[9px] leading-[1.4] text-black/65 sm:text-[11px] sm:leading-5">
                       {roast.profile}
                     </p>
                   </div>
 
                   {roast.name === "Riverdale Decaf" && (
-                    <div className="mt-4 rounded-xl border border-[#f28c28]/15 bg-[#f28c28]/[0.05] px-4 py-3">
+                    <div className="mt-2 rounded-lg border border-[#f28c28]/15 bg-[#f28c28]/[0.05] px-2 py-2 sm:mt-3 sm:px-3">
                       <p className="text-[8px] font-semibold uppercase tracking-[0.2em] text-[#c96b1d]">
                         Decaf
                       </p>
 
-                      <p className="mt-1 text-[11px] leading-5 text-black/55">
+                      <p className="mt-1 text-[9px] leading-4 text-black/55 sm:text-[10px] sm:leading-5">
                         Swiss Water Process removes 99.9% of
                         caffeine while preserving the coffee&apos;s
                         natural flavors and characteristics.
