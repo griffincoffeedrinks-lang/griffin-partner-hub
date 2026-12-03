@@ -96,7 +96,7 @@ export default function KnowGriffinPage() {
       </section>
 
       {/* Roast Profiles */}
-      <section className="mx-auto mt-8 max-w-5xl px-4 sm:mt-16 sm:px-8">
+      <section className="mx-auto mt-8 max-w-6xl px-4 sm:mt-12 sm:px-8">
         <div className="mb-7 px-1">
           <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#c96b1d]">
             Roast Profiles
@@ -107,19 +107,19 @@ export default function KnowGriffinPage() {
           </h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {roasts.map((roast, index) => (
             <article
               key={roast.name}
-              className="overflow-hidden rounded-[22px] border border-black/10 bg-white"
+              className="overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_3px_14px_rgba(0,0,0,.035)]"
             >
-              <div className="flex flex-col sm:flex-row">
+              <div className="flex h-full flex-col">
                 {/* Image */}
-                <div className="relative h-[185px] shrink-0 overflow-hidden sm:h-auto sm:min-h-[245px] sm:w-[36%]">
+                <div className="relative h-[168px] shrink-0 overflow-hidden bg-[#eee9df] sm:h-[158px]">
                   <img
                     src={roast.image}
                     alt={roast.name}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain p-3"
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-black/20" />
@@ -136,8 +136,8 @@ export default function KnowGriffinPage() {
                 </div>
 
                 {/* Information */}
-                <div className="p-5 sm:p-6">
-                  <h3 className="text-xl font-semibold tracking-tight">
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
                     {roast.name}
                   </h3>
 
@@ -145,11 +145,11 @@ export default function KnowGriffinPage() {
                     {roast.origin}
                   </p>
 
-                  <p className="mt-4 text-[13px] leading-5 text-black/60 sm:text-sm sm:leading-6">
+                  <p className="mt-3 text-xs leading-5 text-black/60 sm:text-[13px]">
                     {roast.description}
                   </p>
 
-                  <div className="mt-5 border-t border-black/10 pt-4">
+                  <div className="mt-4 border-t border-black/10 pt-3">
                     <p className="text-[8px] font-semibold uppercase tracking-[0.25em] text-black/40">
                       Flavor Character
                     </p>
