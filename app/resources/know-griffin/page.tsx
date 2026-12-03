@@ -179,64 +179,52 @@ export default function KnowGriffinPage() {
         </div>
       </section>
 
-      {/* Why */}
-      <section className="mx-auto mt-10 max-w-5xl px-5 sm:mt-12 sm:px-8">
-        <div className="overflow-hidden rounded-[24px] border border-[#f28c28]/20 bg-white">
-          <div className="border-b border-black/10 px-5 py-6 sm:px-8 sm:py-8">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
-              Our Why
-            </p>
+      {/* Griffin story */}
+      <section className="mx-auto mt-12 max-w-6xl px-5 sm:mt-16 sm:px-8">
+        <div className="grid gap-4 sm:grid-cols-12 sm:gap-5">
+          {/* WHY — the anchor of the story */}
+          <article className="relative overflow-hidden rounded-[26px] border border-[#f28c28]/25 bg-white sm:col-span-12">
+            <div className="relative z-10 max-w-4xl px-6 py-7 sm:px-10 sm:py-9">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                <span className="mr-2 font-extrabold tracking-[0.08em] text-[#c96b1d]">WHY</span>
+                Griffin exists.
+              </h2>
+              <p className="mt-4 max-w-3xl text-lg font-medium leading-8 tracking-tight text-[#171717] sm:text-2xl sm:leading-[1.4]">
+                We believe a great cup of coffee helps you start strong, keep going, and move forward.
+              </p>
+            </div>
+            <div aria-hidden="true" className="pointer-events-none absolute -right-2 bottom-0 top-0 hidden w-[30%] items-center justify-center opacity-[0.16] sm:flex">
+              <svg viewBox="0 0 240 220" className="h-[90%] max-h-56 w-full" fill="none">
+                <path d="M58 22h124l-13 42-15 31-13 68h-42l-13-68-15-31-13-42Z" stroke="#c96b1d" strokeWidth="5" strokeLinejoin="round"/>
+                <path d="M70 64h100M91 95h58M105 163h30l15 27H90l15-27Z" stroke="#c96b1d" strokeWidth="5" strokeLinejoin="round"/>
+                <path d="M83 42c13-10 25-10 38 0s25 10 38 0" stroke="#c96b1d" strokeWidth="4" strokeLinecap="round"/>
+                <circle cx="100" cy="50" r="3" fill="#c96b1d"/><circle cx="120" cy="47" r="3" fill="#c96b1d"/><circle cx="140" cy="51" r="3" fill="#c96b1d"/>
+                <path d="M120 8v25m-9-9 9 9 9-9" stroke="#c96b1d" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+          </article>
 
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Why Griffin exists.
+          {/* HOW */}
+          <article className="rounded-[24px] border border-black/10 bg-white px-6 py-6 sm:col-span-7 sm:px-8 sm:py-8">
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+              <span className="mr-2 font-extrabold tracking-[0.08em] text-[#c96b1d]">HOW</span>
+              we make it happen.
             </h2>
-          </div>
-
-          <div className="px-5 py-7 sm:px-8 sm:py-10">
-            <p className="text-xl font-medium leading-8 tracking-tight text-[#171717] sm:text-3xl sm:leading-[1.35]">
-              We believe a great cup of coffee helps you start
-              strong, keep going, and move forward.
+            <p className="mt-4 text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
+              We make premium coffee part of the moments that matter—from the first cup of the morning to the conversations, challenges, and celebrations that shape your day.
             </p>
-          </div>
-        </div>
-      </section>
+          </article>
 
-      {/* How */}
-      <section className="mx-auto mt-3 max-w-5xl px-5 sm:px-8">
-        <div className="rounded-[24px] border border-black/10 bg-white p-5 sm:p-8">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
-            Our How
-          </p>
-
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            How we bring it to life.
-          </h2>
-
-          <p className="mt-5 text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
-            We make premium coffee part of the moments that
-            matter—from the first cup of the morning to the
-            conversations, challenges, and celebrations that
-            shape your day.
-          </p>
-        </div>
-      </section>
-
-      {/* What */}
-      <section className="mx-auto mt-3 max-w-5xl px-5 sm:px-8">
-        <div className="rounded-[24px] border border-black/10 bg-white p-5 sm:p-8">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
-            Our What
-          </p>
-
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            What we do.
-          </h2>
-
-          <p className="mt-5 text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
-            We roast and deliver premium coffee through retail,
-            subscriptions, wholesale, corporate, and community
-            partnerships.
-          </p>
+          {/* WHAT */}
+          <article className="rounded-[24px] border border-black/10 bg-white px-6 py-6 sm:col-span-5 sm:px-8 sm:py-8">
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+              <span className="mr-2 font-extrabold tracking-[0.08em] text-[#c96b1d]">WHAT</span>
+              we do.
+            </h2>
+            <p className="mt-4 text-sm leading-6 text-black/60 sm:text-base sm:leading-7">
+              We roast and deliver premium coffee through retail, subscriptions, wholesale, corporate, and community partnerships.
+            </p>
+          </article>
         </div>
       </section>
 
