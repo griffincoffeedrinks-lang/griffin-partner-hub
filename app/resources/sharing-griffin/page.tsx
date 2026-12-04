@@ -105,6 +105,33 @@ export default function SharingGriffinPage() {
         </div>
       </header>
 
+      {/* Invitation */}
+      <section className="bg-[#f7f5f0] px-5 pt-8 pb-8 sm:pt-12 sm:pb-10">
+        <div className="mx-auto max-w-5xl">
+          <div className="relative overflow-hidden rounded-[28px] bg-[#f28c28] px-6 py-8 text-black shadow-2xl sm:px-10 sm:py-10">
+            <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border-[28px] border-black/10" />
+
+            <div className="relative">
+              <p className="text-[9px] font-bold uppercase tracking-[0.35em]">
+                The Invitation
+              </p>
+
+              <h2 className="mt-4 max-w-2xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+                Don't sell the coffee.
+                <br />
+                Share the experience.
+              </h2>
+
+              <p className="mt-4 max-w-xl text-sm leading-6 text-black/70">
+                A conversation can lead to a cup. A cup can lead
+                to a connection. And a connection can become part
+                of the Griffin community.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
@@ -308,33 +335,6 @@ export default function SharingGriffinPage() {
             Need more detail? Visit Know Griffin for the full
             roast profiles.
           </p>
-        </div>
-      </section>
-
-      {/* Invitation */}
-      <section className="bg-[#f7f5f0] px-5 py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#f28c28] px-6 py-9 text-black shadow-2xl sm:px-10 sm:py-12">
-            <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border-[28px] border-black/10" />
-
-            <div className="relative">
-              <p className="text-[9px] font-bold uppercase tracking-[0.35em]">
-                The Invitation
-              </p>
-
-              <h2 className="mt-4 max-w-2xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-                Don't sell the coffee.
-                <br />
-                Share the experience.
-              </h2>
-
-              <p className="mt-4 max-w-xl text-sm leading-6 text-black/70">
-                A conversation can lead to a cup. A cup can lead
-                to a connection. And a connection can become part
-                of the Griffin community.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
