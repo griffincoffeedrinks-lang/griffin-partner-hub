@@ -254,23 +254,6 @@ export default function KnowGriffinPage() {
         <div className="mx-auto mt-8 h-px w-16 bg-[#f28c28]/60" />
       </section>
 
-      {/* Emotional Invitations */}
-      <section className="mx-auto mt-8 max-w-5xl px-5 sm:px-8">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-[22px] border border-black/10 bg-white p-6 text-center sm:p-8">
-            <p className="text-lg font-medium italic text-[#171717]/85 sm:text-xl">
-              Life Begins After Coffee.
-            </p>
-          </div>
-
-          <div className="rounded-[22px] border border-black/10 bg-white p-6 text-center sm:p-8">
-            <p className="text-lg font-medium italic text-[#171717]/85 sm:text-xl">
-              Coffee Worth Gathering For.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Mission */}
       <section className="mx-auto mt-10 max-w-5xl px-5 sm:mt-12 sm:px-8">
         <div className="rounded-[24px] border border-black/10 bg-white p-6 sm:p-10">
@@ -278,7 +261,7 @@ export default function KnowGriffinPage() {
             Mission
           </p>
 
-          <blockquote className="mt-5 text-xl font-medium leading-8 tracking-tight text-[#171717] sm:text-3xl sm:leading-[1.4]">
+          <blockquote className="mt-5 text-[22px] font-medium leading-[1.45] tracking-tight text-[#171717] sm:text-[32px] sm:leading-[1.4]">
             “We make premium coffee that helps people start
             strong, keep going, and move forward through the
             moments that matter.”
@@ -293,7 +276,7 @@ export default function KnowGriffinPage() {
             Vision
           </p>
 
-          <blockquote className="mt-5 text-xl font-medium leading-8 tracking-tight text-[#171717] sm:text-3xl sm:leading-[1.4]">
+          <blockquote className="mt-5 text-[22px] font-medium leading-[1.45] tracking-tight text-[#171717] sm:text-[32px] sm:leading-[1.4]">
             “To make Griffin Coffee the cup people reach for
             when they&apos;re ready for what&apos;s next.”
           </blockquote>
