@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PartnerSupportForm from "./PartnerSupportForm";
 
 const quickHelp = [
   {
@@ -93,12 +94,7 @@ const troubleshooting = [
   },
 ];
 
-const supportSteps = [
-  "Tell us your name.",
-  "Tell us what you were trying to do.",
-  "Describe what happened.",
-  "Include a screenshot if you can.",
-];
+
 
 export default function PartnerHelpPage() {
   return (
@@ -380,30 +376,7 @@ export default function PartnerHelpPage() {
               faster.
             </p>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              {supportSteps.map((step, index) => (
-                <div
-                  key={step}
-                  className="flex items-center gap-3 rounded-xl bg-white p-4"
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[9px] font-bold text-[#171717]">
-                    0{index + 1}
-                  </div>
-
-                  <p className="text-[12px] font-medium">
-                    {step}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-7 border-l-4 border-[#f28c28] bg-white px-5 py-4">
-              <p className="text-[12px] leading-5 text-black/60">
-                Support contact information can be added here
-                once Griffin's preferred partner support channel
-                is finalized.
-              </p>
-            </div>
+            <PartnerSupportForm />
           </div>
         </div>
       </section>
