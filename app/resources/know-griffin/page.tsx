@@ -8,7 +8,9 @@ const roasts = [
     origin: "Ethiopia · Mexico · Brazil",
     profile: "Fresh fruit · Citrus · Bright · Vibrant",
     description:
-      "A lively, light-bodied coffee with fresh fruit and citrus flavors and exceptional brightness and complexity.",
+      "Light-bodied, bright, and lively, with fresh fruit and citrus. Ethiopian beans lead the fruit-forward taste, balanced by Mexico and Brazil.",
+    partnerTip:
+      "Recommend it to someone who enjoys a bright, crisp cup with fresh fruit and citrus notes.",
   },
   {
     name: "Bronzeville Roast",
@@ -17,7 +19,9 @@ const roasts = [
     origin: "Brazil · Cerrado",
     profile: "Roasted Peanut · Honey · Milk Chocolate",
     description:
-      "A smooth, comforting coffee with heavy body, mild acidity, and classic Brazilian character.",
+      "Smooth and full-bodied, with mild acidity and roasted peanut, honey, and milk chocolate notes.",
+    partnerTip:
+      "A comforting everyday choice for someone who enjoys a smooth, rich, chocolate-and-nut profile.",
   },
   {
     name: "Humboldt Blend",
@@ -26,7 +30,9 @@ const roasts = [
     origin: "Brazil · Mexico · Guatemala",
     profile: "Baker's Chocolate · Caramelized Sugar · Deep Body",
     description:
-      "A bold, smooth, full-bodied coffee where sweetness and depth come together in a velvety cup.",
+      "Bold, dark, and full-bodied, with baker's chocolate and caramelized sugar in a smooth, velvety cup.",
+    partnerTip:
+      "Highlight its deep body and the balance of rich chocolate flavor with caramel-like sweetness.",
   },
   {
     name: "Riverdale Decaf",
@@ -151,12 +157,17 @@ export default function KnowGriffinPage() {
 
                   <div className="mt-2 border-t border-black/10 pt-2 sm:mt-3 sm:pt-3">
                     <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-black/45 sm:text-[8px] sm:tracking-[0.25em]">
-                      Flavor Character
+                      Tasting Notes
                     </p>
-
                     <p className="mt-1 text-[10px] leading-[1.35] text-black/70 sm:text-[11px] sm:leading-5">
                       {roast.profile}
                     </p>
+                    {roast.partnerTip && (
+                      <div className="mt-2 rounded-md bg-[#f7f1e8] px-2 py-1.5">
+                        <p className="text-[8px] font-bold uppercase tracking-[0.12em] text-[#c96b1d]">Partner talking point</p>
+                        <p className="mt-1 text-[10px] leading-[1.35] text-black/75 sm:text-[11px]">{roast.partnerTip}</p>
+                      </div>
+                    )}
                   </div>
 
                   {roast.name === "Riverdale Decaf" && (
