@@ -264,12 +264,6 @@ export default function SocialToolkitPage() {
             </p>
 
 
-                  <div className="mt-2 text-sm font-semibold">
-                    {label}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
