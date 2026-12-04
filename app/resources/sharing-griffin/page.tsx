@@ -90,7 +90,7 @@ export default function SharingGriffinPage() {
                 Griffin
               </div>
 
-              <div className="text-[9px] uppercase tracking-[0.3em] text-black/50">
+              <div className="text-[9px] uppercase tracking-[0.3em] text-black/65">
                 Partner Hub
               </div>
             </div>
@@ -105,10 +105,26 @@ export default function SharingGriffinPage() {
         </div>
       </header>
 
-      {/* Invitation */}
-      <section className="bg-[#f7f5f0] px-5 pt-8 pb-8 sm:pt-12 sm:pb-10">
+      {/* Hero */}
+      <section className="bg-[#171717] text-white">
+        <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#f28c28]">Sharing Griffin</p>
+          <h1 className="mt-3 max-w-3xl text-[2.35rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">
+            Share the coffee. <span className="text-[#f3c58f]">Start the conversation.</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-[15px] leading-6 text-white/75 sm:text-lg sm:leading-7">
+            Sharing Griffin is about creating an invitation—not making a pitch.
+          </p>
+        </div>
+      </section>
+
+      {/* How to Share */}
+      <section className="bg-[#f7f5f0] px-4 py-10 text-[#171717] sm:py-14">
         <div className="mx-auto max-w-5xl">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#f28c28] px-6 py-8 text-black shadow-2xl sm:px-10 sm:py-10">
+      {/* The Invitation — the heart of sharing */}
+      <section className="mb-8">
+        <div className="mx-auto max-w-5xl">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#f28c28] px-6 py-7 text-black shadow-lg sm:px-10 sm:py-9">
             <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border-[28px] border-black/10" />
 
             <div className="relative">
@@ -132,76 +148,6 @@ export default function SharingGriffinPage() {
         </div>
       </section>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/hero-gathering.png"
-            alt=""
-            className="h-full w-full object-cover opacity-25"
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-b from-[#090909]/55 via-[#090909]/75 to-[#f7f5f0]" />
-
-          <div className="absolute -right-32 top-10 h-72 w-72 rounded-full bg-[#164f91]/20 blur-3xl" />
-        </div>
-
-        <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-14 sm:px-8 sm:pb-24 sm:pt-24">
-          <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#c96b1d]">
-            Sharing Griffin
-          </p>
-
-          <h1 className="mt-4 max-w-3xl text-[2.7rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-            Share the coffee.
-            <br />
-            <span className="text-[#d8c4a4]">Start the conversation.</span>
-          </h1>
-
-          <p className="mt-5 max-w-xl text-[15px] leading-6 text-black/60 sm:text-lg sm:leading-7">
-            Sharing Griffin is about creating an invitation—not
-            making a pitch.
-          </p>
-        </div>
-      </section>
-
-      {/* Core Principle */}
-      <section className="bg-[#c8b18d] px-5 py-10 text-[#111111] sm:py-14">
-        <div className="mx-auto max-w-5xl">
-          <div className="rounded-[24px] border border-black/10 bg-[#d5c2a5] p-6 shadow-xl sm:p-10">
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-lg text-[#171717] shadow-md">
-                ☕
-              </div>
-
-              <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.35em] text-[#174f8f]">
-                  The Griffin Approach
-                </p>
-
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-                  People first. Coffee second.
-                </h2>
-              </div>
-            </div>
-
-            <p className="mt-6 max-w-3xl text-sm leading-6 text-black/70 sm:text-base sm:leading-7">
-              The goal isn't to convince someone to buy coffee.
-              The goal is to create a genuine connection and give
-              someone an opportunity to experience Griffin.
-            </p>
-
-            <div className="mt-7 rounded-xl border-l-4 border-[#f28c28] bg-white/30 px-5 py-4">
-              <p className="text-sm font-semibold tracking-wide text-[#111111]">
-                Listen. Discover. Introduce. Invite.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How to Share */}
-      <section className="bg-white px-4 py-12 text-[#111111] sm:py-16">
-        <div className="mx-auto max-w-5xl">
           <div className="mb-7 px-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#174f8f]">
               How To Share
@@ -217,14 +163,14 @@ export default function SharingGriffinPage() {
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-3">
             {moments.map((moment, index) => (
               <div
                 key={moment.title}
-                className="rounded-[20px] border border-black/10 bg-white/70 p-5 shadow-sm sm:p-6"
+                className="rounded-[20px] border border-black/10 bg-white p-5 shadow-sm sm:p-6"
               >
                 <div className="flex gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-[#171717]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#174f8f] text-[10px] font-bold text-white">
                     0{index + 1}
                   </div>
 
@@ -233,7 +179,7 @@ export default function SharingGriffinPage() {
                       {moment.title}
                     </h3>
 
-                    <p className="mt-2 text-[13px] leading-5 text-black/55 sm:text-sm sm:leading-6">
+                    <p className="mt-2 text-[13px] leading-5 text-black/70 sm:text-sm sm:leading-6">
                       {moment.description}
                     </p>
                   </div>
@@ -245,10 +191,10 @@ export default function SharingGriffinPage() {
       </section>
 
       {/* Conversation Starters */}
-      <section className="bg-[#f7f5f0] px-4 py-14 text-[#171717] sm:py-20">
+      <section className="bg-white px-4 py-12 text-[#171717] sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 px-1">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f5d9ae]">
+            <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-[#c96b1d]">
               Conversation Starters
             </p>
 
@@ -266,11 +212,11 @@ export default function SharingGriffinPage() {
             {conversations.map((conversation) => (
               <div
                 key={conversation.question}
-                className="rounded-[20px] border border-black/10 bg-white/[0.10] p-5 backdrop-blur-sm sm:p-6"
+                className="rounded-[20px] border border-black/10 bg-[#f7f5f0] p-5 sm:p-6"
               >
                 <div className="mb-4 h-1 w-10 rounded-full bg-[#f28c28]" />
 
-                <p className="text-sm font-medium leading-6 text-[#171717]/95">
+                <p className="text-sm font-medium leading-6 text-[#171717]">
                   {conversation.question}
                 </p>
 
@@ -301,7 +247,7 @@ export default function SharingGriffinPage() {
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {roastMatches.map((roast, index) => (
               <Link
                 key={roast.name}
