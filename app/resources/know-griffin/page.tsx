@@ -111,15 +111,15 @@ export default function KnowGriffinPage() {
           {roasts.map((roast, index) => (
             <article
               key={roast.name}
-              className="overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_3px_14px_rgba(0,0,0,.035)]"
+              className="overflow-hidden rounded-[18px] border border-black/10 bg-white shadow-[0_3px_14px_rgba(0,0,0,.035)]"
             >
-              <div className="flex h-full min-h-[230px] flex-row">
+              <div className="flex min-h-[190px] flex-row">
                 {/* Image */}
-                <div className="relative w-[36%] min-w-[112px] shrink-0 overflow-hidden bg-[#eee9df] sm:w-[38%]">
+                <div className="relative w-[34%] min-w-[104px] shrink-0 self-stretch overflow-hidden bg-[#eee9df] sm:w-[38%]">
                   <img
                     src={roast.image}
                     alt={roast.name}
-                    className="h-full min-h-[230px] w-full object-contain p-2 sm:p-3"
+                    className="absolute inset-0 h-full w-full object-contain p-2 sm:p-3"
                   />
 
                   
@@ -136,25 +136,25 @@ export default function KnowGriffinPage() {
                 </div>
 
                 {/* Information */}
-                <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
-                  <h3 className="text-sm font-semibold leading-tight tracking-tight sm:text-lg">
+                <div className="flex min-w-0 flex-1 flex-col justify-center gap-0 p-2.5 sm:p-4">
+                  <h3 className="text-[13px] font-semibold leading-tight tracking-tight sm:text-lg">
                     {roast.name}
                   </h3>
 
-                  <p className="mt-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-[#c96b1d] sm:text-[9px] sm:tracking-[0.18em]">
+                  <p className="mt-1 text-[7px] font-semibold uppercase leading-4 tracking-[0.08em] text-[#c96b1d] sm:text-[9px] sm:tracking-[0.18em]">
                     {roast.origin}
                   </p>
 
-                  <p className="mt-2 text-[10px] leading-[1.45] text-black/60 sm:mt-3 sm:text-xs sm:leading-5">
+                  <p className="mt-2 text-[9px] leading-[1.4] text-black/60 sm:mt-3 sm:text-xs sm:leading-5">
                     {roast.description}
                   </p>
 
                   <div className="mt-2 border-t border-black/10 pt-2 sm:mt-3 sm:pt-3">
-                    <p className="text-[7px] font-semibold uppercase tracking-[0.18em] text-black/40 sm:text-[8px] sm:tracking-[0.25em]">
+                    <p className="text-[7px] font-semibold uppercase tracking-[0.12em] text-black/40 sm:text-[8px] sm:tracking-[0.25em]">
                       Flavor Character
                     </p>
 
-                    <p className="mt-1 text-[9px] leading-[1.4] text-black/65 sm:text-[11px] sm:leading-5">
+                    <p className="mt-1 text-[8px] leading-[1.35] text-black/65 sm:text-[11px] sm:leading-5">
                       {roast.profile}
                     </p>
                   </div>
