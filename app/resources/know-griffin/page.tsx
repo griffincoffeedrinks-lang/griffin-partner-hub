@@ -125,7 +125,7 @@ export default function KnowGriffinPage() {
                   <img
                     src={roast.image}
                     alt={roast.name}
-                    className="absolute inset-0 h-full w-full object-contain p-2 sm:p-3"
+                    className="absolute inset-0 h-full w-full scale-125 object-contain p-1 sm:scale-110 sm:p-2"
                   />
 
                   
@@ -257,7 +257,7 @@ export default function KnowGriffinPage() {
       {/* Mission */}
       <section className="mx-auto mt-10 max-w-5xl px-5 sm:mt-12 sm:px-8">
         <div className="rounded-[24px] border border-black/10 bg-white p-6 sm:p-10">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
+          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-[#c96b1d] sm:text-sm">
             Mission
           </p>
 
@@ -272,7 +272,7 @@ export default function KnowGriffinPage() {
       {/* Vision */}
       <section className="mx-auto mt-3 max-w-5xl px-5 sm:px-8">
         <div className="rounded-[24px] border border-black/10 bg-white p-6 sm:p-10">
-          <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-[#c96b1d]">
+          <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-[#c96b1d] sm:text-sm">
             Vision
           </p>
 
