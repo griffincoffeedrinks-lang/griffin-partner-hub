@@ -263,20 +263,6 @@ export default function SocialToolkitPage() {
               templates below and make it personal.
             </p>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-4">
-              {[
-                ["01", "Post"],
-                ["02", "Story"],
-                ["03", "Reel"],
-                ["04", "Question"],
-              ].map(([number, label]) => (
-                <div
-                  key={number}
-                  className="rounded-2xl bg-white/65 p-4"
-                >
-                  <div className="text-[9px] font-bold text-[#174f8f]">
-                    {number}
-                  </div>
 
                   <div className="mt-2 text-sm font-semibold">
                     {label}
